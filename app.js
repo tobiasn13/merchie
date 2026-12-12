@@ -295,6 +295,7 @@ const STAMP_CARDS = [
     code: '020',
     icon: '🍔',
     logo: 'assets/merchants/burgerz.png',
+    storeBg: 'assets/stores/burgerz-store.jpg',
     stamps: 5,
     total: 8,
     gradient: 'linear-gradient(155deg, #E84A3A 0%, #C62E20 100%)',
@@ -307,6 +308,7 @@ const STAMP_CARDS = [
     code: '104',
     icon: '☕',
     logo: 'assets/merchants/sore-espresso.png',
+    storeBg: 'assets/stores/sore-store.jpg',
     stamps: 7,
     total: 10,
     gradient: 'linear-gradient(155deg, #1E1E22 0%, #34343A 100%)',
@@ -319,6 +321,7 @@ const STAMP_CARDS = [
     code: '088',
     icon: '🍵',
     logo: 'assets/merchants/matcha-bar.png',
+    storeBg: 'assets/stores/matcha-store.jpg',
     stamps: 4,
     total: 8,
     gradient: 'linear-gradient(155deg, #1FA958 0%, #158042 100%)',
@@ -331,6 +334,7 @@ const STAMP_CARDS = [
     code: '015',
     icon: '🥐',
     logo: 'assets/merchants/maison-croissant.png',
+    storeBg: 'assets/stores/croissant-store.jpg',
     stamps: 8,
     total: 8,
     gradient: 'linear-gradient(155deg, #C77D32 0%, #9E5C1B 100%)',
@@ -343,6 +347,7 @@ const STAMP_CARDS = [
     code: '209',
     icon: '🎾',
     logo: 'assets/merchants/reclub-padel.png',
+    storeBg: 'assets/stores/reclub-store.jpg',
     stamps: 4,
     total: 8,
     gradient: 'linear-gradient(155deg, #0A66C2 0%, #074487 100%)',
@@ -355,6 +360,7 @@ const STAMP_CARDS = [
     code: '064',
     icon: '🫧',
     logo: 'assets/merchants/hydrogloss.png',
+    storeBg: 'assets/stores/hydrogloss-store.jpg',
     stamps: 6,
     total: 8,
     gradient: 'linear-gradient(155deg, #0EA5E9 0%, #0369A1 100%)',
@@ -534,6 +540,7 @@ function renderStampCards() {
 
     return `
       <article class="stamp-card" style="background: ${card.gradient};">
+        ${card.storeBg ? `<div class="stamp-card-bg" style="background-image: url('${card.storeBg}');"></div>` : ''}
         <div class="stamp-card-header">
           <div class="stamp-brand">
             <div class="stamp-logo-badge ${card.logo ? 'has-logo' : ''}">
