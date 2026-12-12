@@ -69,6 +69,34 @@ const CATEGORIES = [
         <path d="M8 11.5L16 15L24 11.5" stroke="#111113" stroke-width="1.2"/>
         <path d="M12.5 10C12.5 7.2 19.5 7.2 19.5 10" stroke="#0071E3" stroke-width="1.6" stroke-linecap="round"/>
       </svg>`
+  },
+  {
+    id: 'reclub',
+    label: 'Reclub',
+    svg: `
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+        <path d="M19.5 6.5C22.8 6.5 25.5 9.2 25.5 12.6C25.5 16.3 22.3 19.4 18.6 19.4C15.1 19.4 12.8 16.8 12.8 13.4C12.8 9.6 15.8 6.5 19.5 6.5Z" fill="#D9F99D" stroke="#111113" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M14.2 17.8L8.4 23.6L10.3 25.5L16.1 19.7" fill="#1C1C1E" stroke="#111113" stroke-width="1.3" stroke-linejoin="round"/>
+        <circle cx="17.2" cy="11.2" r="0.9" fill="#111113"/>
+        <circle cx="20.4" cy="10.4" r="0.9" fill="#111113"/>
+        <circle cx="18.6" cy="13.8" r="0.9" fill="#111113"/>
+        <circle cx="21.6" cy="13.2" r="0.9" fill="#111113"/>
+        <circle cx="23.5" cy="22.5" r="2.8" fill="#FACC15" stroke="#111113" stroke-width="1.2"/>
+      </svg>`
+  },
+  {
+    id: 'carwash',
+    label: 'Carwash',
+    svg: `
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+        <path d="M6 17.5L11.5 13.5L21.5 13.5L26 17.5V22L16 26L6 22V17.5Z" fill="#BAE6FD" stroke="#111113" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M9.5 14L12.5 9.8H20.5L23.5 14" fill="#E0F2FE" stroke="#111113" stroke-width="1.3" stroke-linejoin="round"/>
+        <circle cx="11" cy="22" r="2" fill="#111113"/>
+        <circle cx="21.5" cy="22" r="2" fill="#111113"/>
+        <circle cx="10" cy="7.5" r="1.8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.1"/>
+        <circle cx="15" cy="6" r="2.2" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.1"/>
+        <circle cx="20.5" cy="7.5" r="1.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.1"/>
+      </svg>`
   }
 ];
 
@@ -224,6 +252,82 @@ const VOUCHERS = [
     textColor: '#111113',
     darkTag: false,
     description: 'Valid for 1x daily redemption at Kopi Tuku Cipete & Senopati.'
+  },
+  {
+    id: 'v9',
+    merchant: 'Reclub Padel Club',
+    initials: 'RP',
+    avatarColor: '#0A66C2',
+    category: 'reclub',
+    offer: 'Free 1 Hour',
+    offerSub: 'Court Session',
+    title: 'Book 2 hours off-peak court & get 1 hour free',
+    tag: 'PADEL',
+    distanceKm: 1.1,
+    dateRange: '12–20 Dec',
+    dateGroup: 'week',
+    height: 'tall',
+    bg: 'linear-gradient(155deg, #0A66C2 0%, #074487 100%)',
+    textColor: '#FFFFFF',
+    darkTag: true,
+    description: 'Valid for morning & afternoon off-peak padel courts (07:00 – 15:00) at Reclub Kemang.'
+  },
+  {
+    id: 'v10',
+    merchant: 'Padel House SCBD',
+    initials: 'PH',
+    avatarColor: '#4D7C0F',
+    category: 'reclub',
+    offer: '25% OFF',
+    offerSub: 'Racket & Balls',
+    title: 'Pro carbon racket rental + fresh ball tube',
+    tag: 'RECLUB',
+    distanceKm: 1.4,
+    dateRange: 'Until 16 Dec',
+    dateGroup: 'ending',
+    height: 'compact',
+    bg: 'linear-gradient(155deg, #ECFCCB 0%, #D9F99D 100%)',
+    textColor: '#1A2E05',
+    darkTag: false,
+    description: 'Show your Merchie Pass at the pro shop counter before your match.'
+  },
+  {
+    id: 'v11',
+    merchant: 'HydroGloss Wash',
+    initials: 'HG',
+    avatarColor: '#0284C7',
+    category: 'carwash',
+    offer: 'Free Wax',
+    offerSub: 'Hydrophobic Coat',
+    title: 'Complimentary carnauba wax on every full wash',
+    tag: 'CARWASH',
+    distanceKm: 0.7,
+    dateRange: '12–18 Dec',
+    dateGroup: 'week',
+    height: 'medium',
+    bg: 'linear-gradient(155deg, #E0F2FE 0%, #BAE6FD 100%)',
+    textColor: '#0C4A6E',
+    darkTag: false,
+    description: 'Includes snow foam wash, underbody rinse, vacuum, and hydrophobic wax finish.'
+  },
+  {
+    id: 'v12',
+    merchant: 'Sparkle Auto Spa',
+    initials: 'SA',
+    avatarColor: '#0369A1',
+    category: 'carwash',
+    offer: 'Rp 30.000',
+    offerSub: 'Interior Detail',
+    title: 'Deep steam sanitize + leather conditioning',
+    tag: 'WEEKEND',
+    distanceKm: 1.5,
+    dateRange: '12–28 Dec',
+    dateGroup: 'month',
+    height: 'tall',
+    bg: 'linear-gradient(155deg, #0EA5E9 0%, #0369A1 100%)',
+    textColor: '#FFFFFF',
+    darkTag: true,
+    description: 'Valid for all sedan & SUV classes. Redeemable via Merchie QR at Sparkle Auto Spa.'
   }
 ];
 
@@ -271,6 +375,28 @@ const STAMP_CARDS = [
     total: 8,
     gradient: 'linear-gradient(155deg, #C77D32 0%, #9E5C1B 100%)',
     reward: 'Reward Ready to Redeem!'
+  },
+  {
+    id: 'sc5',
+    merchant: 'RECLUB PADEL',
+    subtitle: 'COURT & CLUB',
+    code: '209',
+    icon: '🎾',
+    stamps: 4,
+    total: 8,
+    gradient: 'linear-gradient(155deg, #0A66C2 0%, #074487 100%)',
+    reward: 'Free 1-Hour Court Session'
+  },
+  {
+    id: 'sc6',
+    merchant: 'HYDROGLOSS',
+    subtitle: 'PREMIUM CARWASH',
+    code: '064',
+    icon: '🫧',
+    stamps: 6,
+    total: 8,
+    gradient: 'linear-gradient(155deg, #0EA5E9 0%, #0369A1 100%)',
+    reward: 'Free Full Ceramic Wash'
   }
 ];
 
