@@ -28,36 +28,17 @@ const CATEGORIES = [
   {
     id: 'bakery',
     label: 'Bakery',
-    svg: `
-      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-        <path d="M6 15L16 9.5L26 15V22.5L16 28L6 22.5V15Z" fill="#F5CFA0" stroke="#111113" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M16 9.5L26 15L16 20.5L6 15L16 9.5Z" fill="#FCE5C5" stroke="#111113" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M16 20.5V28" stroke="#111113" stroke-width="1.3"/>
-        <path d="M11 12.5C12.5 10.2 19.5 10.2 21 12.5" stroke="#B67638" stroke-width="1.6" stroke-linecap="round"/>
-        <circle cx="16" cy="14.5" r="1.5" fill="#E84A3A"/>
-      </svg>`
+    svg: `<img class="cat-iso-img" src="assets/icons/bakery.png" alt="Bakery" />`
   },
   {
     id: 'wellness',
     label: 'Wellness',
-    svg: `
-      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-        <path d="M11 11L16 8.5L21 11V22.5L16 25L11 22.5V11Z" fill="#CBEAD6" stroke="#111113" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M16 8.5L21 11L16 13.5L11 11L16 8.5Z" fill="#E8F7ED" stroke="#111113" stroke-width="1.3"/>
-        <path d="M16 13.5V25" stroke="#111113" stroke-width="1.2"/>
-        <rect x="14" y="5.5" width="4" height="3.5" rx="1" fill="#1FA958" stroke="#111113" stroke-width="1.2"/>
-      </svg>`
+    svg: `<img class="cat-iso-img" src="assets/icons/wellness.png" alt="Wellness" />`
   },
   {
     id: 'retail',
     label: 'Retail',
-    svg: `
-      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-        <path d="M8 11.5L16 8L24 11.5L25 23.5L16 27.5L7 23.5L8 11.5Z" fill="#DCE8FF" stroke="#111113" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M16 15V27.5" stroke="#111113" stroke-width="1.2"/>
-        <path d="M8 11.5L16 15L24 11.5" stroke="#111113" stroke-width="1.2"/>
-        <path d="M12.5 10C12.5 7.2 19.5 7.2 19.5 10" stroke="#0071E3" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>`
+    svg: `<img class="cat-iso-img" src="assets/icons/retail.png" alt="Retail" />`
   }
 ];
 
