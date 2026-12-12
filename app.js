@@ -47,6 +47,8 @@ const VOUCHERS = [
     id: 'v1',
     merchant: 'Sore Espresso',
     initials: 'SE',
+    logo: 'assets/merchants/sore-espresso.png',
+    thumb: 'assets/vouchers/sore-thumb.jpg',
     avatarColor: '#1C1C1E',
     category: 'coffee',
     offer: 'Buy 1 Get 1',
@@ -66,6 +68,8 @@ const VOUCHERS = [
     id: 'v2',
     merchant: 'Burgerz Town',
     initials: 'BZ',
+    logo: 'assets/merchants/burgerz.png',
+    thumb: 'assets/vouchers/burgerz-thumb.jpg',
     avatarColor: '#E84A3A',
     category: 'dining',
     offer: '30% OFF',
@@ -85,6 +89,8 @@ const VOUCHERS = [
     id: 'v3',
     merchant: 'Matcha Bar',
     initials: 'MB',
+    logo: 'assets/merchants/matcha-bar.png',
+    thumb: 'assets/vouchers/matcha-thumb.jpg',
     avatarColor: '#1FA958',
     category: 'wellness',
     offer: 'Rp 25.000',
@@ -104,6 +110,8 @@ const VOUCHERS = [
     id: 'v4',
     merchant: 'Maison Croissant',
     initials: 'MC',
+    logo: 'assets/merchants/maison-croissant.png',
+    thumb: 'assets/vouchers/croissant-thumb.jpg',
     avatarColor: '#B86B28',
     category: 'bakery',
     offer: 'Free Pastry',
@@ -123,6 +131,8 @@ const VOUCHERS = [
     id: 'v5',
     merchant: 'Kitsune Studio',
     initials: 'KS',
+    logo: 'assets/merchants/kitsune-studio.png',
+    thumb: 'assets/vouchers/kitsune-thumb.jpg',
     avatarColor: '#0071E3',
     category: 'retail',
     offer: '20% OFF',
@@ -199,6 +209,8 @@ const VOUCHERS = [
     id: 'v9',
     merchant: 'Reclub Padel Club',
     initials: 'RP',
+    logo: 'assets/merchants/reclub-padel.png',
+    thumb: 'assets/vouchers/reclub-thumb.jpg',
     avatarColor: '#0A66C2',
     category: 'reclub',
     offer: 'Free 1 Hour',
@@ -237,6 +249,8 @@ const VOUCHERS = [
     id: 'v11',
     merchant: 'HydroGloss Wash',
     initials: 'HG',
+    logo: 'assets/merchants/hydrogloss.png',
+    thumb: 'assets/vouchers/carwash-thumb.jpg',
     avatarColor: '#0284C7',
     category: 'carwash',
     offer: 'Free Wax',
@@ -280,6 +294,7 @@ const STAMP_CARDS = [
     subtitle: 'BEST IN TOWN',
     code: '020',
     icon: '🍔',
+    logo: 'assets/merchants/burgerz.png',
     stamps: 5,
     total: 8,
     gradient: 'linear-gradient(155deg, #E84A3A 0%, #C62E20 100%)',
@@ -291,6 +306,7 @@ const STAMP_CARDS = [
     subtitle: 'SPECIALTY COFFEE',
     code: '104',
     icon: '☕',
+    logo: 'assets/merchants/sore-espresso.png',
     stamps: 7,
     total: 10,
     gradient: 'linear-gradient(155deg, #1E1E22 0%, #34343A 100%)',
@@ -302,6 +318,7 @@ const STAMP_CARDS = [
     subtitle: 'CEREMONIAL TEA',
     code: '088',
     icon: '🍵',
+    logo: 'assets/merchants/matcha-bar.png',
     stamps: 4,
     total: 8,
     gradient: 'linear-gradient(155deg, #1FA958 0%, #158042 100%)',
@@ -313,6 +330,7 @@ const STAMP_CARDS = [
     subtitle: 'ARTISAN BAKERY',
     code: '015',
     icon: '🥐',
+    logo: 'assets/merchants/maison-croissant.png',
     stamps: 8,
     total: 8,
     gradient: 'linear-gradient(155deg, #C77D32 0%, #9E5C1B 100%)',
@@ -324,6 +342,7 @@ const STAMP_CARDS = [
     subtitle: 'COURT & CLUB',
     code: '209',
     icon: '🎾',
+    logo: 'assets/merchants/reclub-padel.png',
     stamps: 4,
     total: 8,
     gradient: 'linear-gradient(155deg, #0A66C2 0%, #074487 100%)',
@@ -335,6 +354,7 @@ const STAMP_CARDS = [
     subtitle: 'PREMIUM CARWASH',
     code: '064',
     icon: '🫧',
+    logo: 'assets/merchants/hydrogloss.png',
     stamps: 6,
     total: 8,
     gradient: 'linear-gradient(155deg, #0EA5E9 0%, #0369A1 100%)',
@@ -417,11 +437,18 @@ function getFilteredVouchers() {
 
 function createVoucherCardHTML(v, index) {
   const isSaved = state.savedIds.has(v.id);
+  const visualStyle = v.thumb
+    ? `background-image: url('${v.thumb}'); color: #FFFFFF;`
+    : `background: ${v.bg}; color: ${v.textColor};`;
+  const avatarHTML = v.logo
+    ? `<span class="merchant-avatar has-logo"><img src="${v.logo}" alt="${v.merchant}" /></span>`
+    : `<span class="merchant-avatar" style="background: ${v.avatarColor};">${v.initials}</span>`;
+
   return `
     <button class="voucher-card" data-id="${v.id}" style="animation-delay: ${index * 40}ms" type="button">
-      <div class="voucher-visual ${v.height}" style="background: ${v.bg}; color: ${v.textColor};">
+      <div class="voucher-visual ${v.height} ${v.thumb ? 'has-thumb' : ''}" style="${visualStyle}">
         <div class="voucher-badge-row">
-          <span class="voucher-tag ${v.darkTag ? 'dark' : ''}">${v.tag}</span>
+          <span class="voucher-tag ${v.darkTag && !v.thumb ? 'dark' : ''}">${v.tag}</span>
           <span class="voucher-save-dot" aria-hidden="true">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="${isSaved ? '#E84A3A' : 'none'}" stroke="${isSaved ? '#E84A3A' : 'currentColor'}" stroke-width="2.2">
               <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
@@ -435,7 +462,7 @@ function createVoucherCardHTML(v, index) {
       </div>
       <div class="voucher-body">
         <div class="voucher-merchant-row">
-          <span class="merchant-avatar" style="background: ${v.avatarColor};">${v.initials}</span>
+          ${avatarHTML}
           <span class="merchant-name">${v.merchant}</span>
         </div>
         <p class="voucher-title">${v.title}</p>
@@ -509,7 +536,9 @@ function renderStampCards() {
       <article class="stamp-card" style="background: ${card.gradient};">
         <div class="stamp-card-header">
           <div class="stamp-brand">
-            <div class="stamp-logo-badge">${card.icon}</div>
+            <div class="stamp-logo-badge ${card.logo ? 'has-logo' : ''}">
+              ${card.logo ? `<img src="${card.logo}" alt="${card.merchant}" />` : card.icon}
+            </div>
             <div>
               <div class="stamp-merchant-title">${card.merchant}</div>
               <div class="stamp-merchant-sub">${card.subtitle}</div>
@@ -599,8 +628,11 @@ function switchTab(tabName) {
 
 function openVoucherSheet(v) {
   const isSaved = state.savedIds.has(v.id);
+  const heroStyle = v.thumb
+    ? `background-image: linear-gradient(to top, rgba(17,17,19,0.78), rgba(17,17,19,0.22)), url('${v.thumb}'); background-size: cover; background-position: center; color: #FFFFFF;`
+    : `background: ${v.bg}; color: ${v.textColor};`;
   sheetContent.innerHTML = `
-    <div class="sheet-hero" style="background: ${v.bg}; color: ${v.textColor};">
+    <div class="sheet-hero" style="${heroStyle}">
       <div class="sheet-offer" id="sheetTitle">${v.offer} — ${v.offerSub}</div>
       <div class="sheet-merchant">${v.merchant}</div>
     </div>

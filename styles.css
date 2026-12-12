@@ -492,6 +492,21 @@ button {
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+
+.voucher-visual.has-thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(17, 17, 19, 0.78) 0%,
+    rgba(17, 17, 19, 0.25) 52%,
+    rgba(17, 17, 19, 0.08) 100%
+  );
+  z-index: 1;
 }
 
 .voucher-visual.tall {
@@ -586,9 +601,9 @@ button {
 }
 
 .merchant-avatar {
-  width: 20px;
-  height: 20px;
-  border-radius: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -596,6 +611,20 @@ button {
   font-weight: 800;
   color: #FFFFFF;
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.merchant-avatar.has-logo {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(17, 17, 19, 0.08);
+  padding: 2px;
+}
+
+.merchant-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
 }
 
 .merchant-name {
@@ -964,8 +993,8 @@ button {
 }
 
 .stamp-logo-badge {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(8px);
@@ -973,6 +1002,20 @@ button {
   align-items: center;
   justify-content: center;
   font-size: 18px;
+  overflow: hidden;
+}
+
+.stamp-logo-badge.has-logo {
+  background: #FFFFFF;
+  padding: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.stamp-logo-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
 }
 
 .stamp-merchant-title {
