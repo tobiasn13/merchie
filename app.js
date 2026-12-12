@@ -14,6 +14,34 @@ const CATEGORIES = [
       </svg>`
   },
   {
+    id: 'reclub',
+    label: 'Reclub',
+    svg: `
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+        <path d="M19.5 6.5C22.8 6.5 25.5 9.2 25.5 12.6C25.5 16.3 22.3 19.4 18.6 19.4C15.1 19.4 12.8 16.8 12.8 13.4C12.8 9.6 15.8 6.5 19.5 6.5Z" fill="#D9F99D" stroke="#111113" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M14.2 17.8L8.4 23.6L10.3 25.5L16.1 19.7" fill="#1C1C1E" stroke="#111113" stroke-width="1.3" stroke-linejoin="round"/>
+        <circle cx="17.2" cy="11.2" r="0.9" fill="#111113"/>
+        <circle cx="20.4" cy="10.4" r="0.9" fill="#111113"/>
+        <circle cx="18.6" cy="13.8" r="0.9" fill="#111113"/>
+        <circle cx="21.6" cy="13.2" r="0.9" fill="#111113"/>
+        <circle cx="23.5" cy="22.5" r="2.8" fill="#FACC15" stroke="#111113" stroke-width="1.2"/>
+      </svg>`
+  },
+  {
+    id: 'carwash',
+    label: 'Carwash',
+    svg: `
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+        <path d="M6 17.5L11.5 13.5L21.5 13.5L26 17.5V22L16 26L6 22V17.5Z" fill="#BAE6FD" stroke="#111113" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M9.5 14L12.5 9.8H20.5L23.5 14" fill="#E0F2FE" stroke="#111113" stroke-width="1.3" stroke-linejoin="round"/>
+        <circle cx="11" cy="22" r="2" fill="#111113"/>
+        <circle cx="21.5" cy="22" r="2" fill="#111113"/>
+        <circle cx="10" cy="7.5" r="1.8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.1"/>
+        <circle cx="15" cy="6" r="2.2" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.1"/>
+        <circle cx="20.5" cy="7.5" r="1.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.1"/>
+      </svg>`
+  },
+  {
     id: 'coffee',
     label: 'Coffee',
     svg: `
@@ -68,34 +96,6 @@ const CATEGORIES = [
         <path d="M16 15V27.5" stroke="#111113" stroke-width="1.2"/>
         <path d="M8 11.5L16 15L24 11.5" stroke="#111113" stroke-width="1.2"/>
         <path d="M12.5 10C12.5 7.2 19.5 7.2 19.5 10" stroke="#0071E3" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>`
-  },
-  {
-    id: 'reclub',
-    label: 'Reclub',
-    svg: `
-      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-        <path d="M19.5 6.5C22.8 6.5 25.5 9.2 25.5 12.6C25.5 16.3 22.3 19.4 18.6 19.4C15.1 19.4 12.8 16.8 12.8 13.4C12.8 9.6 15.8 6.5 19.5 6.5Z" fill="#D9F99D" stroke="#111113" stroke-width="1.4" stroke-linejoin="round"/>
-        <path d="M14.2 17.8L8.4 23.6L10.3 25.5L16.1 19.7" fill="#1C1C1E" stroke="#111113" stroke-width="1.3" stroke-linejoin="round"/>
-        <circle cx="17.2" cy="11.2" r="0.9" fill="#111113"/>
-        <circle cx="20.4" cy="10.4" r="0.9" fill="#111113"/>
-        <circle cx="18.6" cy="13.8" r="0.9" fill="#111113"/>
-        <circle cx="21.6" cy="13.2" r="0.9" fill="#111113"/>
-        <circle cx="23.5" cy="22.5" r="2.8" fill="#FACC15" stroke="#111113" stroke-width="1.2"/>
-      </svg>`
-  },
-  {
-    id: 'carwash',
-    label: 'Carwash',
-    svg: `
-      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-        <path d="M6 17.5L11.5 13.5L21.5 13.5L26 17.5V22L16 26L6 22V17.5Z" fill="#BAE6FD" stroke="#111113" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M9.5 14L12.5 9.8H20.5L23.5 14" fill="#E0F2FE" stroke="#111113" stroke-width="1.3" stroke-linejoin="round"/>
-        <circle cx="11" cy="22" r="2" fill="#111113"/>
-        <circle cx="21.5" cy="22" r="2" fill="#111113"/>
-        <circle cx="10" cy="7.5" r="1.8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.1"/>
-        <circle cx="15" cy="6" r="2.2" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.1"/>
-        <circle cx="20.5" cy="7.5" r="1.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.1"/>
       </svg>`
   }
 ];
