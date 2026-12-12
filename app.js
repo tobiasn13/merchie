@@ -3,66 +3,27 @@ const CATEGORIES = [
   {
     id: 'all',
     label: 'All',
-    svg: `
-      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-        <path d="M16 4L27 10.2V21.8L16 28L5 21.8V10.2L16 4Z" fill="#F2F2F7" stroke="#111113" stroke-width="1.4" stroke-linejoin="round"/>
-        <path d="M16 4L27 10.2L16 16.4L5 10.2L16 4Z" fill="#FFFFFF"/>
-        <path d="M16 16.4V28L27 21.8V10.2L16 16.4Z" fill="#E2E4EC"/>
-        <path d="M16 4L27 10.2V21.8L16 28L5 21.8V10.2L16 4Z" stroke="#111113" stroke-width="1.4" stroke-linejoin="round"/>
-        <path d="M16 16.4V28M16 16.4L5 10.2M16 16.4L27 10.2" stroke="#111113" stroke-width="1.2"/>
-        <circle cx="16" cy="10.2" r="2.2" fill="#E84A3A"/>
-      </svg>`
+    svg: `<img class="cat-iso-img" src="assets/icons/all.png" alt="All" />`
   },
   {
     id: 'reclub',
     label: 'Reclub',
-    svg: `
-      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-        <path d="M19.5 6.5C22.8 6.5 25.5 9.2 25.5 12.6C25.5 16.3 22.3 19.4 18.6 19.4C15.1 19.4 12.8 16.8 12.8 13.4C12.8 9.6 15.8 6.5 19.5 6.5Z" fill="#D9F99D" stroke="#111113" stroke-width="1.4" stroke-linejoin="round"/>
-        <path d="M14.2 17.8L8.4 23.6L10.3 25.5L16.1 19.7" fill="#1C1C1E" stroke="#111113" stroke-width="1.3" stroke-linejoin="round"/>
-        <circle cx="17.2" cy="11.2" r="0.9" fill="#111113"/>
-        <circle cx="20.4" cy="10.4" r="0.9" fill="#111113"/>
-        <circle cx="18.6" cy="13.8" r="0.9" fill="#111113"/>
-        <circle cx="21.6" cy="13.2" r="0.9" fill="#111113"/>
-        <circle cx="23.5" cy="22.5" r="2.8" fill="#FACC15" stroke="#111113" stroke-width="1.2"/>
-      </svg>`
+    svg: `<img class="cat-iso-img" src="assets/icons/reclub.png" alt="Reclub" />`
   },
   {
     id: 'carwash',
     label: 'Carwash',
-    svg: `
-      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-        <path d="M6 17.5L11.5 13.5L21.5 13.5L26 17.5V22L16 26L6 22V17.5Z" fill="#BAE6FD" stroke="#111113" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M9.5 14L12.5 9.8H20.5L23.5 14" fill="#E0F2FE" stroke="#111113" stroke-width="1.3" stroke-linejoin="round"/>
-        <circle cx="11" cy="22" r="2" fill="#111113"/>
-        <circle cx="21.5" cy="22" r="2" fill="#111113"/>
-        <circle cx="10" cy="7.5" r="1.8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.1"/>
-        <circle cx="15" cy="6" r="2.2" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.1"/>
-        <circle cx="20.5" cy="7.5" r="1.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.1"/>
-      </svg>`
+    svg: `<img class="cat-iso-img" src="assets/icons/carwash.png" alt="Carwash" />`
   },
   {
     id: 'coffee',
     label: 'Coffee',
-    svg: `
-      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-        <ellipse cx="16" cy="23.5" rx="10" ry="4.2" fill="#E5E5EA" stroke="#111113" stroke-width="1.3"/>
-        <path d="M9.5 12.5H21.5V19.5C21.5 22 18.8 23.5 15.5 23.5C12.2 23.5 9.5 22 9.5 19.5V12.5Z" fill="#FFFFFF" stroke="#111113" stroke-width="1.4" stroke-linejoin="round"/>
-        <ellipse cx="15.5" cy="12.5" rx="6" ry="2.5" fill="#7A4B2A" stroke="#111113" stroke-width="1.3"/>
-        <path d="M21.5 14C23.5 14 24.5 15.2 24.5 16.8C24.5 18.4 23.3 19.5 21.5 19.5" stroke="#111113" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M13 8C13 6.8 14 6.5 14 5.5M17 8C17 6.8 18 6.5 18 5.5" stroke="#8E8E93" stroke-width="1.3" stroke-linecap="round"/>
-      </svg>`
+    svg: `<img class="cat-iso-img" src="assets/icons/coffee.png" alt="Coffee" />`
   },
   {
     id: 'dining',
     label: 'Dining',
-    svg: `
-      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-        <path d="M6 17L16 11.5L26 17V22L16 27.5L6 22V17Z" fill="#F7D186" stroke="#111113" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M16 11.5L26 17L16 22.5L6 17L16 11.5Z" fill="#FBE6B2" stroke="#111113" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M8 14.5C8 10.5 11.6 7.5 16 7.5C20.4 7.5 24 10.5 24 14.5" fill="#E84A3A" stroke="#111113" stroke-width="1.3"/>
-        <path d="M7 16.5L16 21L25 16.5" stroke="#1FA958" stroke-width="2" stroke-linecap="round"/>
-      </svg>`
+    svg: `<img class="cat-iso-img" src="assets/icons/dining.png" alt="Dining" />`
   },
   {
     id: 'bakery',

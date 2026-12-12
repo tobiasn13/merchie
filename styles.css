@@ -344,22 +344,24 @@ button {
 }
 
 .cat-iso-wrap {
-  width: 48px;
-  height: 48px;
-  border-radius: 16px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--shadow-xs);
+  width: 46px;
+  height: 46px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease;
+  transition: transform 0.28s var(--ease-spring);
+}
+
+.cat-iso-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
 
 .cat-item.active .cat-iso-wrap {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
-  border-color: rgba(17, 17, 19, 0.12);
+  transform: translateY(-2px) scale(1.06);
 }
 
 .cat-label {
