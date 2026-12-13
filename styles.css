@@ -1060,6 +1060,7 @@ button {
 }
 
 .stamp-slot {
+  position: relative;
   aspect-ratio: 1;
   border-radius: 50%;
   border: 1.8px dashed rgba(255, 255, 255, 0.45);
@@ -1076,6 +1077,96 @@ button {
   background: rgba(255, 255, 255, 0.28);
   backdrop-filter: blur(6px);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+}
+
+.stamp-slot.milestone-target:not(.filled) {
+  border-color: rgba(253, 224, 71, 0.8);
+  background: rgba(253, 224, 71, 0.12);
+}
+
+.stamp-slot.milestone-unlocked {
+  border-color: #FDE047;
+  box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.65), 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.milestone-pin {
+  position: absolute;
+  top: -5px;
+  right: -4px;
+  padding: 1.5px 5px;
+  border-radius: 999px;
+  background: #FDE047;
+  color: #111113;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.milestone-pin.claimed {
+  background: rgba(255, 255, 255, 0.9);
+  color: #1FA958;
+}
+
+.milestone-gift-ghost {
+  font-size: 14px;
+  opacity: 0.78;
+}
+
+.stamp-milestone-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stamp-milestone-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.stamp-milestone-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.82;
+}
+
+.stamp-milestone-reward {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.milestone-claim-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #FDE047;
+  color: #111113;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  transition: transform 0.2s var(--ease-spring);
+}
+
+.milestone-claim-btn:active {
+  transform: scale(0.94);
 }
 
 .stamp-card-footer {

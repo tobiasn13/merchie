@@ -299,7 +299,11 @@ const STAMP_CARDS = [
     stamps: 5,
     total: 8,
     gradient: 'linear-gradient(155deg, #E84A3A 0%, #C62E20 100%)',
-    reward: 'Free Double Smash Burger'
+    milestones: [
+      { at: 3, reward: 'Free Cheese Burger' },
+      { at: 8, reward: 'Free Double Smash Meal', grand: true }
+    ],
+    reward: 'Free Double Smash Meal'
   },
   {
     id: 'sc2',
@@ -312,7 +316,11 @@ const STAMP_CARDS = [
     stamps: 7,
     total: 10,
     gradient: 'linear-gradient(155deg, #1E1E22 0%, #34343A 100%)',
-    reward: 'Free Any Artisan Drink'
+    milestones: [
+      { at: 5, reward: 'Free Butter Croissant' },
+      { at: 10, reward: 'Free 5x Coffee Pass', grand: true }
+    ],
+    reward: 'Free 5x Coffee Pass'
   },
   {
     id: 'sc3',
@@ -325,7 +333,11 @@ const STAMP_CARDS = [
     stamps: 4,
     total: 8,
     gradient: 'linear-gradient(155deg, #1FA958 0%, #158042 100%)',
-    reward: 'Free Uji Matcha Latte'
+    milestones: [
+      { at: 4, reward: 'Free Matcha Soft Serve' },
+      { at: 8, reward: 'Free Ceremonial Matcha Tin', grand: true }
+    ],
+    reward: 'Free Ceremonial Matcha Tin'
   },
   {
     id: 'sc4',
@@ -338,7 +350,11 @@ const STAMP_CARDS = [
     stamps: 8,
     total: 8,
     gradient: 'linear-gradient(155deg, #C77D32 0%, #9E5C1B 100%)',
-    reward: 'Reward Ready to Redeem!'
+    milestones: [
+      { at: 4, reward: 'Free Almond Croissant' },
+      { at: 8, reward: 'Free Artisan Pastry Box (6 pcs)', grand: true }
+    ],
+    reward: 'Free Artisan Pastry Box (6 pcs)'
   },
   {
     id: 'sc5',
@@ -351,7 +367,11 @@ const STAMP_CARDS = [
     stamps: 4,
     total: 8,
     gradient: 'linear-gradient(155deg, #0A66C2 0%, #074487 100%)',
-    reward: 'Free 1-Hour Court Session'
+    milestones: [
+      { at: 5, reward: 'Free 1-Hour Padel Session' },
+      { at: 8, reward: 'Free Private Coach + Court', grand: true }
+    ],
+    reward: 'Free Private Coach + Court'
   },
   {
     id: 'sc6',
@@ -364,7 +384,11 @@ const STAMP_CARDS = [
     stamps: 6,
     total: 8,
     gradient: 'linear-gradient(155deg, #0EA5E9 0%, #0369A1 100%)',
-    reward: 'Free Full Ceramic Wash'
+    milestones: [
+      { at: 4, reward: 'Free Interior Vacuum' },
+      { at: 8, reward: 'Free Full Ceramic Coating', grand: true }
+    ],
+    reward: 'Free Full Ceramic Coating'
   }
 ];
 
@@ -375,7 +399,7 @@ const state = {
   distanceIndex: 0, // 0: < 2 km, 1: < 5 km, 2: < 1 km, 3: All
   dateIndex: 0,     // 0: All Dates, 1: 12-18 Dec, 2: Ending Soon
   savedIds: new Set(['v1']),
-  stampCards: STAMP_CARDS.map((c) => ({ ...c }))
+  stampCards: STAMP_CARDS.map((c) => ({ ...c, claimedMilestones: [] }))
 };
 
 const DISTANCE_OPTIONS = [
@@ -533,10 +557,72 @@ function renderStampCards() {
   stampCardsStack.innerHTML = state.stampCards.map((card) => {
     const remaining = Math.max(0, card.total - card.stamps);
     const isComplete = remaining === 0;
+    const milestones = card.milestones || [];
+    const claimed = card.claimedMilestones || [];
+
     const slots = Array.from({ length: card.total }, (_, i) => {
+      const slotNum = i + 1;
       const filled = i < card.stamps;
-      return `<div class="stamp-slot ${filled ? 'filled' : ''}">${filled ? card.icon : ''}</div>`;
+      const ms = milestones.find((m) => m.at === slotNum);
+      const isUnlocked = ms && card.stamps >= ms.at && !claimed.includes(ms.at);
+      const isClaimed = ms && claimed.includes(ms.at);
+
+      const classes = [
+        'stamp-slot',
+        filled ? 'filled' : '',
+        ms ? 'milestone-target' : '',
+        isUnlocked ? 'milestone-unlocked' : ''
+      ].filter(Boolean).join(' ');
+
+      const pinHTML = ms
+        ? `<span class="milestone-pin ${isClaimed ? 'claimed' : ''}">${isClaimed ? '✓' : ms.grand ? '★' : `${ms.at}x`}</span>`
+        : '';
+
+      const innerHTML = filled
+        ? card.icon
+        : ms
+          ? `<span class="milestone-gift-ghost">${ms.grand ? '🏆' : '🎁'}</span>`
+          : '';
+
+      return `<div class="${classes}">${innerHTML}${pinHTML}</div>`;
     }).join('');
+
+    // Determine active milestone banner: prioritize unlocked unclaimed mid-way reward, otherwise next upcoming milestone
+    const claimableMs = milestones.find((m) => !m.grand && card.stamps >= m.at && !claimed.includes(m.at));
+    const nextMs = milestones.find((m) => card.stamps < m.at);
+    const grandMs = milestones.find((m) => m.grand);
+
+    let milestoneBarHTML = '';
+    if (claimableMs) {
+      milestoneBarHTML = `
+        <div class="stamp-milestone-bar">
+          <div class="stamp-milestone-text">
+            <span class="stamp-milestone-kicker">🎁 ${claimableMs.at} Cap Unlocked</span>
+            <span class="stamp-milestone-reward">${claimableMs.reward}</span>
+          </div>
+          <button class="milestone-claim-btn" data-claim-card="${card.id}" data-claim-at="${claimableMs.at}" type="button">Claim</button>
+        </div>
+      `;
+    } else if (nextMs) {
+      const left = nextMs.at - card.stamps;
+      milestoneBarHTML = `
+        <div class="stamp-milestone-bar">
+          <div class="stamp-milestone-text">
+            <span class="stamp-milestone-kicker">${nextMs.grand ? '🏆 Grand Reward' : `🎁 Next Milestone (${nextMs.at} Cap)`}</span>
+            <span class="stamp-milestone-reward">${left} more → ${nextMs.reward}</span>
+          </div>
+        </div>
+      `;
+    } else if (grandMs) {
+      milestoneBarHTML = `
+        <div class="stamp-milestone-bar">
+          <div class="stamp-milestone-text">
+            <span class="stamp-milestone-kicker">🏆 Grand Reward Ready</span>
+            <span class="stamp-milestone-reward">${grandMs.reward}</span>
+          </div>
+        </div>
+      `;
+    }
 
     return `
       <article class="stamp-card" style="background: ${card.gradient};">
@@ -558,8 +644,10 @@ function renderStampCards() {
           ${slots}
         </div>
 
+        ${milestoneBarHTML}
+
         <div class="stamp-card-footer">
-          <span>${isComplete ? card.reward : `Remaining: ${remaining}  •  Stamps: ${String(card.stamps).padStart(2, '0')}`}</span>
+          <span>${isComplete ? 'All stamps collected!' : `Remaining: ${remaining}  •  Stamps: ${String(card.stamps).padStart(2, '0')}`}</span>
           <button class="stamp-action-pill" data-card-id="${card.id}" type="button">
             ${isComplete ? 'Redeem' : 'Show QR'}
           </button>
@@ -568,12 +656,27 @@ function renderStampCards() {
     `;
   }).join('');
 
+  stampCardsStack.querySelectorAll('.milestone-claim-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const card = state.stampCards.find((c) => c.id === btn.dataset.claimCard);
+      const at = Number(btn.dataset.claimAt);
+      if (!card) return;
+      const ms = (card.milestones || []).find((m) => m.at === at);
+      if (!card.claimedMilestones.includes(at)) {
+        card.claimedMilestones.push(at);
+      }
+      renderStampCards();
+      showToast(`Claimed: ${ms ? ms.reward : 'Perk'} at ${card.merchant}!`);
+    });
+  });
+
   stampCardsStack.querySelectorAll('.stamp-action-pill').forEach((btn) => {
     btn.addEventListener('click', () => {
       const card = state.stampCards.find((c) => c.id === btn.dataset.cardId);
       if (!card) return;
       if (card.stamps >= card.total) {
         card.stamps = 0;
+        card.claimedMilestones = [];
         renderStampCards();
         showToast(`Redeemed ${card.reward} at ${card.merchant}!`);
       } else {
