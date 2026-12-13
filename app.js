@@ -221,7 +221,7 @@ const VOUCHERS = [
     dateRange: '12–20 Dec',
     dateGroup: 'week',
     height: 'tall',
-    bg: 'linear-gradient(155deg, #0A66C2 0%, #074487 100%)',
+    bg: 'linear-gradient(155deg, #141416 0%, #27272A 100%)',
     textColor: '#FFFFFF',
     darkTag: true,
     description: 'Valid for morning & afternoon off-peak padel courts (07:00 – 15:00) at Berkelana Padel Club.'
@@ -291,7 +291,10 @@ const STAMP_CARDS = [
   {
     id: 'sc1',
     merchant: 'BURGERZ',
+    voucherMerchant: 'Burgerz Town',
     subtitle: 'BEST IN TOWN',
+    location: 'Senopati • 0.8 km',
+    hours: 'Open 10:00 – 22:00',
     code: '020',
     icon: '🍔',
     logo: 'assets/merchants/burgerz.png',
@@ -303,12 +306,21 @@ const STAMP_CARDS = [
       { at: 3, reward: 'Free Cheese Burger' },
       { at: 8, reward: 'Free Double Smash Meal', grand: true }
     ],
-    reward: 'Free Double Smash Meal'
+    reward: 'Free Double Smash Meal',
+    history: [
+      { stamp: '#5', item: 'Double Smash Combo', dayTime: 'Sabtu, 12 Des • 19:42', amount: 'Rp 148.000', earned: '+1 Stamp' },
+      { stamp: '#4', item: 'Truffle Cheese Burger', dayTime: 'Rabu, 9 Des • 13:15', amount: 'Rp 98.000', earned: '+1 Stamp' },
+      { stamp: '#3', item: 'Classic Smash + Shake', dayTime: 'Minggu, 6 Des • 20:05', amount: 'Rp 125.000', earned: '+1 Stamp' },
+      { stamp: '#1–2', item: 'Family Box (4 Burgers)', dayTime: 'Selasa, 1 Des • 18:30', amount: 'Rp 310.000', earned: '+2 Stamps' }
+    ]
   },
   {
     id: 'sc2',
     merchant: 'SORE ESPRESSO',
+    voucherMerchant: 'Sore Espresso',
     subtitle: 'SPECIALTY COFFEE',
+    location: 'Senopati • 0.4 km',
+    hours: 'Open 07:00 – 21:00',
     code: '104',
     icon: '☕',
     logo: 'assets/merchants/sore-espresso.png',
@@ -320,12 +332,21 @@ const STAMP_CARDS = [
       { at: 5, reward: 'Free Butter Croissant' },
       { at: 10, reward: 'Free 5x Coffee Pass', grand: true }
     ],
-    reward: 'Free 5x Coffee Pass'
+    reward: 'Free 5x Coffee Pass',
+    history: [
+      { stamp: '#7', item: 'Iced Oat Latte (2x)', dayTime: 'Sabtu, 12 Des • 09:18', amount: 'Rp 96.000', earned: '+1 Stamp' },
+      { stamp: '#6', item: 'Manual Brew V60', dayTime: 'Kamis, 10 Des • 16:40', amount: 'Rp 55.000', earned: '+1 Stamp' },
+      { stamp: '#5', item: 'Dirty Matcha + Espresso', dayTime: 'Senin, 7 Des • 08:45', amount: 'Rp 88.000', earned: '+1 Stamp' },
+      { stamp: '#4', item: 'Hot Cappuccino', dayTime: 'Jumat, 4 Des • 10:12', amount: 'Rp 45.000', earned: '+1 Stamp' }
+    ]
   },
   {
     id: 'sc3',
     merchant: 'MATCHA BAR',
+    voucherMerchant: 'Matcha Bar',
     subtitle: 'CEREMONIAL TEA',
+    location: 'SCBD • 1.2 km',
+    hours: 'Open 09:00 – 21:30',
     code: '088',
     icon: '🍵',
     logo: 'assets/merchants/matcha-bar.png',
@@ -337,12 +358,20 @@ const STAMP_CARDS = [
       { at: 4, reward: 'Free Matcha Soft Serve' },
       { at: 8, reward: 'Free Ceremonial Matcha Tin', grand: true }
     ],
-    reward: 'Free Ceremonial Matcha Tin'
+    reward: 'Free Ceremonial Matcha Tin',
+    history: [
+      { stamp: '#4', item: 'Uji Matcha Oat Latte', dayTime: 'Jumat, 11 Des • 15:22', amount: 'Rp 78.000', earned: '+1 Stamp' },
+      { stamp: '#3', item: 'Hojicha Cream Foam', dayTime: 'Selasa, 8 Des • 14:05', amount: 'Rp 68.000', earned: '+1 Stamp' },
+      { stamp: '#1–2', item: 'Ceremonial Set + Wagashi', dayTime: 'Sabtu, 5 Des • 11:50', amount: 'Rp 165.000', earned: '+2 Stamps' }
+    ]
   },
   {
     id: 'sc4',
     merchant: 'MAISON CROISSANT',
+    voucherMerchant: 'Maison Croissant',
     subtitle: 'ARTISAN BAKERY',
+    location: 'Gunawarman • 0.6 km',
+    hours: 'Open 07:30 – 20:00',
     code: '015',
     icon: '🥐',
     logo: 'assets/merchants/maison-croissant.png',
@@ -354,29 +383,46 @@ const STAMP_CARDS = [
       { at: 4, reward: 'Free Almond Croissant' },
       { at: 8, reward: 'Free Artisan Pastry Box (6 pcs)', grand: true }
     ],
-    reward: 'Free Artisan Pastry Box (6 pcs)'
+    reward: 'Free Artisan Pastry Box (6 pcs)',
+    history: [
+      { stamp: '#8', item: 'Pain au Chocolat & Flat White', dayTime: 'Sabtu, 12 Des • 10:35', amount: 'Rp 92.000', earned: '+1 Stamp' },
+      { stamp: '#7', item: 'Almond Croissant (2x)', dayTime: 'Rabu, 9 Des • 16:15', amount: 'Rp 86.000', earned: '+1 Stamp' },
+      { stamp: '#6', item: 'Kouign-Amann', dayTime: 'Minggu, 6 Des • 09:05', amount: 'Rp 48.000', earned: '+1 Stamp' }
+    ]
   },
   {
     id: 'sc5',
     merchant: 'BERKELANA PADEL CLUB',
+    voucherMerchant: 'Berkelana Padel Club',
     subtitle: 'COURT & LOUNGE',
+    location: 'Kemang • 1.1 km',
+    hours: 'Open 06:00 – 23:00',
     code: '209',
     icon: '🎾',
     logo: 'assets/merchants/berkelana-padel.png',
     storeBg: 'assets/stores/reclub-store.jpg',
     stamps: 4,
     total: 8,
-    gradient: 'linear-gradient(155deg, #0A66C2 0%, #074487 100%)',
+    gradient: 'linear-gradient(155deg, #141416 0%, #27272A 100%)',
     milestones: [
       { at: 5, reward: 'Free 1-Hour Padel Session' },
       { at: 8, reward: 'Free Private Coach + Court', grand: true }
     ],
-    reward: 'Free Private Coach + Court'
+    reward: 'Free Private Coach + Court',
+    history: [
+      { stamp: '#4', item: 'Court 2 Booking (2 Hours)', dayTime: 'Sabtu, 12 Des • 19:00', amount: 'Rp 440.000', earned: '+1 Stamp' },
+      { stamp: '#3', item: 'Off-Peak Match + Ball Tube', dayTime: 'Rabu, 9 Des • 14:00', amount: 'Rp 290.000', earned: '+1 Stamp' },
+      { stamp: '#2', item: 'Evening Open Play', dayTime: 'Minggu, 6 Des • 20:00', amount: 'Rp 185.000', earned: '+1 Stamp' },
+      { stamp: '#1', item: 'Court 1 Booking (1 Hour)', dayTime: 'Kamis, 3 Des • 17:30', amount: 'Rp 220.000', earned: '+1 Stamp' }
+    ]
   },
   {
     id: 'sc6',
     merchant: 'HYDROGLOSS',
+    voucherMerchant: 'HydroGloss Wash',
     subtitle: 'PREMIUM CARWASH',
+    location: 'Wijaya • 0.7 km',
+    hours: 'Open 08:00 – 20:00',
     code: '064',
     icon: '🫧',
     logo: 'assets/merchants/hydrogloss.png',
@@ -388,7 +434,12 @@ const STAMP_CARDS = [
       { at: 4, reward: 'Free Interior Vacuum' },
       { at: 8, reward: 'Free Full Ceramic Coating', grand: true }
     ],
-    reward: 'Free Full Ceramic Coating'
+    reward: 'Free Full Ceramic Coating',
+    history: [
+      { stamp: '#6', item: 'Snow Foam + Hydrophobic Wax', dayTime: 'Sabtu, 12 Des • 11:20', amount: 'Rp 145.000', earned: '+1 Stamp' },
+      { stamp: '#5', item: 'Full Wash & Undercarriage', dayTime: 'Sabtu, 5 Des • 10:15', amount: 'Rp 120.000', earned: '+1 Stamp' },
+      { stamp: '#4', item: 'Express Wash + Interior', dayTime: 'Minggu, 29 Nov • 14:40', amount: 'Rp 110.000', earned: '+1 Stamp' }
+    ]
   }
 ];
 
@@ -625,7 +676,7 @@ function renderStampCards() {
     }
 
     return `
-      <article class="stamp-card" style="background: ${card.gradient};">
+      <article class="stamp-card" data-open-merchant="${card.id}" style="background: ${card.gradient};">
         ${card.storeBg ? `<div class="stamp-card-bg" style="background-image: url('${card.storeBg}');"></div>` : ''}
         <div class="stamp-card-header">
           <div class="stamp-brand">
@@ -655,6 +706,13 @@ function renderStampCards() {
       </article>
     `;
   }).join('');
+
+  stampCardsStack.querySelectorAll('.stamp-card').forEach((cardEl) => {
+    cardEl.addEventListener('click', (e) => {
+      if (e.target.closest('.milestone-claim-btn') || e.target.closest('.stamp-action-pill')) return;
+      openMerchantDetail(cardEl.dataset.openMerchant);
+    });
+  });
 
   stampCardsStack.querySelectorAll('.milestone-claim-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -736,6 +794,224 @@ function switchTab(tabName) {
   document.getElementById('appViewport').scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+function openMerchantDetail(identifier) {
+  const prevTab = state.activeTab === 'merchant-detail' ? (state.previousTab || 'stamp') : state.activeTab;
+  state.previousTab = prevTab;
+
+  const card = state.stampCards.find(
+    (c) =>
+      c.id === identifier ||
+      c.merchant.toLowerCase() === String(identifier).toLowerCase() ||
+      (c.voucherMerchant && c.voucherMerchant.toLowerCase() === String(identifier).toLowerCase())
+  );
+
+  const relatedVouchers = VOUCHERS.filter((v) => {
+    if (card) {
+      return (
+        v.merchant.toLowerCase() === card.merchant.toLowerCase() ||
+        (card.voucherMerchant && v.merchant.toLowerCase() === card.voucherMerchant.toLowerCase())
+      );
+    }
+    return v.merchant.toLowerCase() === String(identifier).toLowerCase();
+  });
+
+  const primaryVoucher = relatedVouchers[0];
+  const name = card ? card.merchant : (primaryVoucher ? primaryVoucher.merchant : String(identifier));
+  const logo = card?.logo || primaryVoucher?.logo || '';
+  const initials = primaryVoucher?.initials || name.slice(0, 2).toUpperCase();
+  const avatarColor = primaryVoucher?.avatarColor || '#1C1C1E';
+  const heroBg = card?.storeBg || primaryVoucher?.thumb || '';
+  const location = card?.location || (primaryVoucher ? `Jakarta Selatan • ${primaryVoucher.distanceKm.toFixed(1)} km` : 'Jakarta Selatan');
+  const hours = card?.hours || 'Open 09:00 – 21:00';
+  const gradient = card?.gradient || 'linear-gradient(155deg, #141416 0%, #27272A 100%)';
+
+  const logoHTML = logo
+    ? `<img class="detail-logo" src="${logo}" alt="${name}" />`
+    : `<div class="detail-logo-fallback" style="background: ${avatarColor};">${initials}</div>`;
+
+  // Stamp Recap Section
+  let recapHTML = '';
+  if (card) {
+    const milestones = card.milestones || [];
+    const claimed = card.claimedMilestones || [];
+    const claimableMs = milestones.find((m) => !m.grand && card.stamps >= m.at && !claimed.includes(m.at));
+    const nextMs = milestones.find((m) => card.stamps < m.at);
+    const grandMs = milestones.find((m) => m.grand);
+
+    const dots = Array.from({ length: card.total }, (_, i) => {
+      const slotNum = i + 1;
+      const isMs = milestones.some((m) => m.at === slotNum);
+      const isFilled = i < card.stamps;
+      return `<span class="detail-mini-dot ${isFilled ? 'filled' : ''} ${isMs && !isFilled ? 'milestone' : ''}"></span>`;
+    }).join('');
+
+    let nextText = `Collect ${card.total - card.stamps} more for ${card.reward}`;
+    let claimBtnHTML = '';
+    if (claimableMs) {
+      nextText = `🎁 ${claimableMs.at} Cap Unlocked: ${claimableMs.reward}`;
+      claimBtnHTML = `<button class="milestone-claim-btn" id="detailClaimBtn" type="button">Claim</button>`;
+    } else if (nextMs) {
+      nextText = `${nextMs.at - card.stamps} more → ${nextMs.reward}`;
+    } else if (grandMs) {
+      nextText = `🏆 Ready: ${grandMs.reward}`;
+    }
+
+    recapHTML = `
+      <div>
+        <div class="detail-section-header">
+          <h2 class="detail-section-title">Stamp Progress</h2>
+          <span class="detail-section-sub">Card #${card.code}</span>
+        </div>
+        <div class="detail-recap-card" style="background: ${gradient};">
+          <div class="detail-recap-top">
+            <div class="detail-recap-count">${card.stamps} <span>/ ${card.total} Stamps</span></div>
+            <span class="detail-recap-badge">${card.total - card.stamps === 0 ? 'Completed' : `${card.total - card.stamps} remaining`}</span>
+          </div>
+          <div class="detail-mini-dots">${dots}</div>
+          <div class="detail-recap-next">
+            <span>${nextText}</span>
+            ${claimBtnHTML}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Merchant Offers Banners
+  const offersList = relatedVouchers.length > 0 ? relatedVouchers : [
+    {
+      id: 'default-offer',
+      merchant: name,
+      offer: 'Member Perk',
+      offerSub: 'Earn 1 Stamp per Visit',
+      tag: 'LOYALTY',
+      dateRange: 'Ongoing',
+      bg: gradient,
+      thumb: heroBg,
+      distanceKm: primaryVoucher?.distanceKm || 1.0,
+      description: `Scan your Merchie QR at ${name} to collect stamps and unlock milestone rewards.`
+    }
+  ];
+
+  const offersHTML = `
+    <div>
+      <div class="detail-section-header">
+        <h2 class="detail-section-title">Merchant Offers</h2>
+        <span class="detail-section-sub">${offersList.length} ${offersList.length === 1 ? 'voucher' : 'vouchers'}</span>
+      </div>
+      <div class="detail-offers-scroll">
+        ${offersList.map((o) => `
+          <button
+            class="detail-offer-banner ${o.thumb ? 'has-thumb' : ''}"
+            data-offer-id="${o.id}"
+            style="${o.thumb ? `background-image: url('${o.thumb}');` : `background: ${o.bg};`}"
+            type="button"
+          >
+            <span class="detail-offer-tag">${o.tag} • ${o.dateRange}</span>
+            <div>
+              <div class="detail-offer-main">${o.offer}</div>
+              <div class="detail-offer-sub">${o.offerSub}</div>
+            </div>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  // Stamp & Transaction History
+  const historyList = card?.history || [
+    { stamp: '#1', item: 'In-Store Purchase', dayTime: 'Sabtu, 12 Des • 14:20', amount: 'Rp 85.000', earned: '+1 Stamp' }
+  ];
+
+  const historyHTML = `
+    <div>
+      <div class="detail-section-header">
+        <h2 class="detail-section-title">Stamp History</h2>
+        <span class="detail-section-sub">${historyList.length} transactions</span>
+      </div>
+      <div class="history-card">
+        ${historyList.map((h) => `
+          <div class="history-row">
+            <div class="history-left">
+              <div class="history-stamp-num">${h.stamp}</div>
+              <div>
+                <div class="history-title">${h.item}</div>
+                <div class="history-datetime">${h.dayTime}</div>
+              </div>
+            </div>
+            <div class="history-right">
+              <div class="history-amount">${h.amount}</div>
+              <span class="history-earned">${h.earned}</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  const detailEl = document.getElementById('view-merchant-detail');
+  detailEl.innerHTML = `
+    <div class="detail-hero" style="${heroBg ? `background-image: url('${heroBg}');` : `background: ${gradient};`}">
+      <div class="detail-topbar">
+        <button class="detail-back-btn" id="detailBackBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+          Back
+        </button>
+        <button class="detail-qr-pill" id="detailShowQrBtn" type="button">Show QR</button>
+      </div>
+      <div class="detail-identity">
+        ${logoHTML}
+        <div>
+          <h1 class="detail-name">${name}</h1>
+          <p class="detail-meta-line">${location} • ${hours}</p>
+        </div>
+      </div>
+    </div>
+    <div class="detail-body">
+      ${recapHTML}
+      ${offersHTML}
+      ${historyHTML}
+    </div>
+  `;
+
+  // Switch view without clearing nav highlight
+  state.activeTab = 'merchant-detail';
+  document.querySelectorAll('.tab-view').forEach((v) => v.classList.remove('active'));
+  detailEl.classList.add('active');
+  document.getElementById('appViewport').scrollTo({ top: 0, behavior: 'smooth' });
+
+  document.getElementById('detailBackBtn').addEventListener('click', () => {
+    switchTab(state.previousTab || 'stamp');
+  });
+
+  document.getElementById('detailShowQrBtn').addEventListener('click', () => {
+    switchTab('qr');
+    showToast(`Ready to stamp at ${name}`);
+  });
+
+  const claimBtn = document.getElementById('detailClaimBtn');
+  if (claimBtn && card) {
+    claimBtn.addEventListener('click', () => {
+      const claimableMs = (card.milestones || []).find((m) => !m.grand && card.stamps >= m.at && !(card.claimedMilestones || []).includes(m.at));
+      if (claimableMs) {
+        card.claimedMilestones.push(claimableMs.at);
+        renderStampCards();
+        openMerchantDetail(card.id);
+        showToast(`Claimed: ${claimableMs.reward} at ${card.merchant}!`);
+      }
+    });
+  }
+
+  detailEl.querySelectorAll('.detail-offer-banner').forEach((banner) => {
+    banner.addEventListener('click', () => {
+      const v = VOUCHERS.find((item) => item.id === banner.dataset.offerId);
+      if (v) openVoucherSheet(v);
+    });
+  });
+}
+
 function openVoucherSheet(v) {
   const isSaved = state.savedIds.has(v.id);
   const heroStyle = v.thumb
@@ -744,7 +1020,9 @@ function openVoucherSheet(v) {
   sheetContent.innerHTML = `
     <div class="sheet-hero" style="${heroStyle}">
       <div class="sheet-offer" id="sheetTitle">${v.offer} — ${v.offerSub}</div>
-      <div class="sheet-merchant">${v.merchant}</div>
+      <button class="sheet-merchant-btn ${!v.thumb && v.textColor !== '#FFFFFF' ? 'dark-text' : ''}" id="sheetMerchantBtn" type="button">
+        ${v.merchant} →
+      </button>
     </div>
     <div class="sheet-details">
       <div class="sheet-detail-box">
@@ -765,6 +1043,11 @@ function openVoucherSheet(v) {
 
   sheetBackdrop.classList.add('open');
   sheetBackdrop.setAttribute('aria-hidden', 'false');
+
+  document.getElementById('sheetMerchantBtn').addEventListener('click', () => {
+    closeVoucherSheet();
+    openMerchantDetail(v.merchant);
+  });
 
   document.getElementById('sheetSaveBtn').addEventListener('click', () => {
     if (state.savedIds.has(v.id)) {
