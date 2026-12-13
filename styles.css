@@ -608,7 +608,14 @@ button {
   color: var(--text-primary);
   letter-spacing: -0.025em;
   line-height: 1.25;
-  margin-bottom: 2px;
+}
+
+.voucher-rule-inline {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-blue);
+  letter-spacing: -0.01em;
+  margin-bottom: 3px;
 }
 
 .merchant-avatar {
