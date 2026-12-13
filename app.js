@@ -541,7 +541,7 @@ function getFilteredVouchers() {
 function createVoucherCardHTML(v, index) {
   const isSaved = state.savedIds.has(v.id);
   const visualStyle = v.thumb
-    ? `background-image: url('${v.thumb}'); color: #FFFFFF;`
+    ? `background-image: url('${v.thumb}');`
     : `background: ${v.bg}; color: ${v.textColor};`;
   const avatarHTML = v.logo
     ? `<span class="merchant-avatar has-logo"><img src="${v.logo}" alt="${v.merchant}" /></span>`
@@ -549,7 +549,7 @@ function createVoucherCardHTML(v, index) {
 
   return `
     <button class="voucher-card" data-id="${v.id}" style="animation-delay: ${index * 40}ms" type="button">
-      <div class="voucher-visual ${v.height} ${v.thumb ? 'has-thumb' : ''}" style="${visualStyle}">
+      <div class="voucher-visual ${v.height}" style="${visualStyle}">
         <div class="voucher-badge-row">
           <span class="voucher-tag ${v.darkTag && !v.thumb ? 'dark' : ''}">${v.tag}</span>
           <span class="voucher-save-dot" aria-hidden="true">
@@ -558,27 +558,18 @@ function createVoucherCardHTML(v, index) {
             </svg>
           </span>
         </div>
-        <div class="voucher-hero-offer">
-          <div class="voucher-offer-value">${v.offer}</div>
-          <div class="voucher-offer-sub">${v.offerSub}</div>
-        </div>
       </div>
       <div class="voucher-body">
         <div class="voucher-merchant-row">
-          ${avatarHTML}
-          <span class="merchant-name">${v.merchant}</span>
+          <div class="voucher-merchant-left">
+            ${avatarHTML}
+            <span class="merchant-name">${v.merchant}</span>
+          </div>
+          <span class="voucher-dist-inline">${v.distanceKm.toFixed(1)} km</span>
         </div>
+        <div class="voucher-offer-inline">${v.offer} • ${v.offerSub}</div>
         <p class="voucher-title">${v.title}</p>
-        <div class="voucher-meta">
-          <span class="meta-chip">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-              <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"/>
-              <circle cx="12" cy="11" r="2"/>
-            </svg>
-            ${v.distanceKm.toFixed(1)} km
-          </span>
-          <span class="meta-chip">${v.dateRange}</span>
-        </div>
+        <div class="voucher-date-line">${v.dateRange}</div>
       </div>
     </button>
   `;

@@ -454,19 +454,15 @@ button {
 
 .voucher-card {
   position: relative;
-  background: var(--bg-card);
-  border-radius: 22px;
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
+  background: transparent;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
   text-align: left;
   width: 100%;
-  transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease;
+  transition: transform 0.28s var(--ease-spring);
   animation: cardPop 0.36s var(--ease-spring) both;
-}
-
-.voucher-card:hover {
-  box-shadow: var(--shadow-md);
 }
 
 .voucher-card:active {
@@ -487,38 +483,27 @@ button {
 .voucher-visual {
   position: relative;
   width: 100%;
-  padding: 14px;
+  padding: 10px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   overflow: hidden;
   background-size: cover;
   background-position: center;
 }
 
-.voucher-visual.has-thumb::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(17, 17, 19, 0.78) 0%,
-    rgba(17, 17, 19, 0.25) 52%,
-    rgba(17, 17, 19, 0.08) 100%
-  );
-  z-index: 1;
-}
-
 .voucher-visual.tall {
-  min-height: 158px;
+  min-height: 176px;
 }
 
 .voucher-visual.medium {
-  min-height: 126px;
+  min-height: 146px;
 }
 
 .voucher-visual.compact {
-  min-height: 98px;
+  min-height: 120px;
 }
 
 .voucher-badge-row {
@@ -589,15 +574,41 @@ button {
 }
 
 .voucher-body {
-  padding: 12px 14px 14px;
-  background: var(--bg-card);
+  padding: 9px 2px 4px;
+  background: transparent;
 }
 
 .voucher-merchant-row {
   display: flex;
   align-items: center;
-  gap: 7px;
-  margin-bottom: 6px;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.voucher-merchant-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.voucher-dist-inline {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.voucher-offer-inline {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  margin-bottom: 2px;
 }
 
 .merchant-avatar {
@@ -640,12 +651,19 @@ button {
 }
 
 .voucher-title {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--text-secondary);
   line-height: 1.35;
   letter-spacing: -0.01em;
-  margin-bottom: 10px;
+  margin-bottom: 4px;
+}
+
+.voucher-date-line {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
 }
 
 .voucher-meta {
