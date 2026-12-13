@@ -303,8 +303,8 @@ const STAMP_CARDS = [
     total: 8,
     gradient: 'linear-gradient(155deg, #E84A3A 0%, #C62E20 100%)',
     milestones: [
-      { at: 3, reward: 'Free Cheese Burger' },
-      { at: 8, reward: 'Free Double Smash Meal', grand: true }
+      { at: 3, reward: 'Free Cheese Burger', short: 'Free Burger' },
+      { at: 8, reward: 'Free Double Smash Meal', short: 'Grand 🏆', grand: true }
     ],
     reward: 'Free Double Smash Meal',
     history: [
@@ -329,8 +329,8 @@ const STAMP_CARDS = [
     total: 10,
     gradient: 'linear-gradient(155deg, #1E1E22 0%, #34343A 100%)',
     milestones: [
-      { at: 5, reward: 'Free Butter Croissant' },
-      { at: 10, reward: 'Free 5x Coffee Pass', grand: true }
+      { at: 5, reward: 'Free Butter Croissant', short: 'Free Croissant' },
+      { at: 10, reward: 'Free 5x Coffee Pass', short: 'Grand 🏆', grand: true }
     ],
     reward: 'Free 5x Coffee Pass',
     history: [
@@ -355,8 +355,8 @@ const STAMP_CARDS = [
     total: 8,
     gradient: 'linear-gradient(155deg, #1FA958 0%, #158042 100%)',
     milestones: [
-      { at: 4, reward: 'Free Matcha Soft Serve' },
-      { at: 8, reward: 'Free Ceremonial Matcha Tin', grand: true }
+      { at: 4, reward: 'Free Matcha Soft Serve', short: 'Free Soft Serve' },
+      { at: 8, reward: 'Free Ceremonial Matcha Tin', short: 'Grand 🏆', grand: true }
     ],
     reward: 'Free Ceremonial Matcha Tin',
     history: [
@@ -380,8 +380,8 @@ const STAMP_CARDS = [
     total: 8,
     gradient: 'linear-gradient(155deg, #C77D32 0%, #9E5C1B 100%)',
     milestones: [
-      { at: 4, reward: 'Free Almond Croissant' },
-      { at: 8, reward: 'Free Artisan Pastry Box (6 pcs)', grand: true }
+      { at: 4, reward: 'Free Almond Croissant', short: 'Free Croissant' },
+      { at: 8, reward: 'Free Artisan Pastry Box (6 pcs)', short: 'Grand 🏆', grand: true }
     ],
     reward: 'Free Artisan Pastry Box (6 pcs)',
     history: [
@@ -405,8 +405,8 @@ const STAMP_CARDS = [
     total: 8,
     gradient: 'linear-gradient(155deg, #141416 0%, #27272A 100%)',
     milestones: [
-      { at: 5, reward: 'Free 1-Hour Padel Session' },
-      { at: 8, reward: 'Free Private Coach + Court', grand: true }
+      { at: 5, reward: 'Free 1-Hour Padel Session', short: 'Free 1 Hour' },
+      { at: 8, reward: 'Free Private Coach + Court', short: 'Grand 🏆', grand: true }
     ],
     reward: 'Free Private Coach + Court',
     history: [
@@ -431,8 +431,8 @@ const STAMP_CARDS = [
     total: 8,
     gradient: 'linear-gradient(155deg, #0EA5E9 0%, #0369A1 100%)',
     milestones: [
-      { at: 4, reward: 'Free Interior Vacuum' },
-      { at: 8, reward: 'Free Full Ceramic Coating', grand: true }
+      { at: 4, reward: 'Free Interior Vacuum', short: 'Free Vacuum' },
+      { at: 8, reward: 'Free Full Ceramic Coating', short: 'Grand 🏆', grand: true }
     ],
     reward: 'Free Full Ceramic Coating',
     history: [
@@ -840,9 +840,18 @@ function openMerchantDetail(identifier) {
 
     const dots = Array.from({ length: card.total }, (_, i) => {
       const slotNum = i + 1;
-      const isMs = milestones.some((m) => m.at === slotNum);
+      const ms = milestones.find((m) => m.at === slotNum);
       const isFilled = i < card.stamps;
-      return `<span class="detail-mini-dot ${isFilled ? 'filled' : ''} ${isMs && !isFilled ? 'milestone' : ''}"></span>`;
+      const isClaimed = ms && claimed.includes(ms.at);
+
+      if (ms) {
+        const label = isClaimed ? `✓ ${ms.short || ms.reward}` : (ms.short || ms.reward);
+        return `<span class="detail-track-milestone ${isClaimed ? 'claimed' : ''}">${label}</span>`;
+      }
+      if (isFilled) {
+        return `<span class="detail-track-stamp">${card.icon}</span>`;
+      }
+      return `<span class="detail-track-dash"></span>`;
     }).join('');
 
     let nextText = `Collect ${card.total - card.stamps} more for ${card.reward}`;
