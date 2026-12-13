@@ -450,7 +450,27 @@ const state = {
   distanceIndex: 0, // 0: < 2 km, 1: < 5 km, 2: < 1 km, 3: All
   dateIndex: 0,     // 0: All Dates, 1: 12-18 Dec, 2: Ending Soon
   savedIds: new Set(['v1']),
-  stampCards: STAMP_CARDS.map((c) => ({ ...c, claimedMilestones: [] }))
+  stampCards: STAMP_CARDS.map((c) => ({ ...c, claimedMilestones: [] })),
+  earnedVouchers: [
+    {
+      id: 'ev-init-1',
+      merchant: 'MATCHA BAR',
+      logo: 'assets/merchants/matcha-bar.png',
+      title: 'Free Matcha Soft Serve',
+      source: 'Earned • 4 Cap Milestone',
+      validUntil: 'Valid until 31 Dec',
+      type: 'earned'
+    },
+    {
+      id: 'ev-init-2',
+      merchant: 'HYDROGLOSS',
+      logo: 'assets/merchants/hydrogloss.png',
+      title: 'Free Interior Vacuum',
+      source: 'Earned • 4 Cap Milestone',
+      validUntil: 'Valid until 31 Dec',
+      type: 'earned'
+    }
+  ]
 };
 
 const DISTANCE_OPTIONS = [
@@ -476,6 +496,8 @@ const dateFilterBtn = document.getElementById('dateFilterBtn');
 const dateLabel = document.getElementById('dateLabel');
 const stampCardsStack = document.getElementById('stampCardsStack');
 const stampNavBadge = document.getElementById('stampNavBadge');
+const myVouchersList = document.getElementById('myVouchersList');
+const voucherNavBadge = document.getElementById('voucherNavBadge');
 const sheetBackdrop = document.getElementById('voucherSheetBackdrop');
 const sheetContent = document.getElementById('sheetContent');
 const toastEl = document.getElementById('toast');
@@ -722,9 +744,11 @@ function renderStampCards() {
       const ms = (card.milestones || []).find((m) => m.at === at);
       if (!card.claimedMilestones.includes(at)) {
         card.claimedMilestones.push(at);
+        addEarnedVoucher(card, ms ? ms.reward : 'Milestone Perk', `Earned • ${at} Cap Milestone`);
       }
       renderStampCards();
-      showToast(`Claimed: ${ms ? ms.reward : 'Perk'} at ${card.merchant}!`);
+      renderMyVouchers();
+      showToast(`Added to My Vouchers: ${ms ? ms.reward : 'Perk'}!`);
     });
   });
 
@@ -733,14 +757,79 @@ function renderStampCards() {
       const card = state.stampCards.find((c) => c.id === btn.dataset.cardId);
       if (!card) return;
       if (card.stamps >= card.total) {
+        addEarnedVoucher(card, card.reward, 'Earned • Grand Reward');
         card.stamps = 0;
         card.claimedMilestones = [];
         renderStampCards();
-        showToast(`Redeemed ${card.reward} at ${card.merchant}!`);
+        renderMyVouchers();
+        showToast(`Grand Reward added to My Vouchers!`);
       } else {
         switchTab('qr');
         showToast(`Ready to stamp at ${card.merchant}`);
       }
+    });
+  });
+}
+
+function addEarnedVoucher(card, title, source) {
+  state.earnedVouchers.unshift({
+    id: `ev-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    merchant: card.merchant,
+    logo: card.logo,
+    title,
+    source,
+    validUntil: 'Valid until 31 Dec',
+    type: 'earned'
+  });
+}
+
+function renderMyVouchers() {
+  const savedList = Array.from(state.savedIds).map((id) => {
+    const v = VOUCHERS.find((item) => item.id === id);
+    if (!v) return null;
+    return {
+      id: `sv-${v.id}`,
+      merchant: v.merchant,
+      logo: v.logo,
+      title: `${v.offer} — ${v.offerSub}`,
+      source: 'Saved Promo',
+      validUntil: v.dateRange,
+      type: 'saved'
+    };
+  }).filter(Boolean);
+
+  const allVouchers = [...state.earnedVouchers, ...savedList];
+  voucherNavBadge.textContent = allVouchers.length;
+
+  if (allVouchers.length === 0) {
+    myVouchersList.innerHTML = `<div class="empty-state">No vouchers yet. Collect stamps or save promos to see them here.</div>`;
+    return;
+  }
+
+  myVouchersList.innerHTML = allVouchers.map((ev) => `
+    <article class="earned-voucher-card">
+      <div class="earned-voucher-top">
+        <div class="earned-voucher-brand">
+          ${ev.logo ? `<img class="earned-voucher-logo" src="${ev.logo}" alt="${ev.merchant}" />` : ''}
+          <div>
+            <div class="earned-voucher-merchant">${ev.merchant}</div>
+            <div class="earned-voucher-title">${ev.title}</div>
+          </div>
+        </div>
+        <span class="earned-source-pill ${ev.type === 'saved' ? 'saved' : ''}">${ev.source}</span>
+      </div>
+      <div class="earned-voucher-divider"></div>
+      <div class="earned-voucher-bottom">
+        <span class="earned-voucher-valid">${ev.validUntil}</span>
+        <button class="use-voucher-btn" data-use-voucher="${ev.id}" data-voucher-merchant="${ev.merchant}" type="button">Use Voucher</button>
+      </div>
+    </article>
+  `).join('');
+
+  myVouchersList.querySelectorAll('.use-voucher-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      switchTab('qr');
+      showToast(`Show QR to redeem at ${btn.dataset.voucherMerchant}`);
     });
   });
 }
@@ -829,7 +918,7 @@ function openMerchantDetail(identifier) {
     ? `<img class="detail-logo" src="${logo}" alt="${name}" />`
     : `<div class="detail-logo-fallback" style="background: ${avatarColor};">${initials}</div>`;
 
-  // Stamp Recap Section
+  // Stamp Recap Section — Borderless Serpentine ("Ular Tangga") Board
   let recapHTML = '';
   if (card) {
     const milestones = card.milestones || [];
@@ -838,50 +927,122 @@ function openMerchantDetail(identifier) {
     const nextMs = milestones.find((m) => card.stamps < m.at);
     const grandMs = milestones.find((m) => m.grand);
 
-    const dots = Array.from({ length: card.total }, (_, i) => {
-      const slotNum = i + 1;
-      const ms = milestones.find((m) => m.at === slotNum);
-      const isFilled = i < card.stamps;
-      const isClaimed = ms && claimed.includes(ms.at);
+    // Build 4-column serpentine rows (Row 0: 1..4 L->R, Row 1: 5..8 R->L, Row 2: 9..10 L->R)
+    const perRow = 4;
+    const rows = [];
+    for (let start = 0; start < card.total; start += perRow) {
+      const rowIndex = Math.floor(start / perRow);
+      const isReverse = rowIndex % 2 === 1;
+      const slice = [];
+      for (let j = start; j < Math.min(start + perRow, card.total); j++) {
+        const slotNum = j + 1;
+        const ms = milestones.find((m) => m.at === slotNum);
+        const isFilled = slotNum <= card.stamps;
+        const isNextOne = slotNum === card.stamps + 1;
+        const isClaimed = ms && claimed.includes(ms.at);
+        const linkEarned = slotNum < card.stamps;
 
-      if (ms) {
-        const label = isClaimed ? `✓ ${ms.short || ms.reward}` : (ms.short || ms.reward);
-        return `<span class="detail-track-milestone ${isClaimed ? 'claimed' : ''}">${label}</span>`;
-      }
-      if (isFilled) {
-        return `<span class="detail-track-stamp">${card.icon}</span>`;
-      }
-      return `<span class="detail-track-dash"></span>`;
-    }).join('');
+        let nodeHTML = '';
+        if (ms) {
+          const shortLabel = isClaimed ? `✓ ${ms.short || ms.reward}` : (ms.short || ms.reward);
+          const msClasses = [
+            'snake-node',
+            'milestone',
+            isClaimed ? 'claimed' : '',
+            !isFilled && !isNextOne ? 'locked-far' : ''
+          ].filter(Boolean).join(' ');
+          nodeHTML = `
+            <div class="${msClasses}">
+              <span class="snake-ms-label">${shortLabel}</span>
+              <span class="snake-ms-sub">${ms.at} Cap</span>
+            </div>
+          `;
+        } else if (isFilled) {
+          nodeHTML = `
+            <div class="snake-node earned">
+              <span class="snake-node-icon">${card.icon}</span>
+              <span class="snake-node-step">${slotNum}</span>
+            </div>
+          `;
+        } else {
+          nodeHTML = `
+            <div class="snake-node ${isNextOne ? 'next-one' : 'upcoming'}">
+              <span class="snake-node-num">${slotNum}</span>
+            </div>
+          `;
+        }
 
-    let nextText = `Collect ${card.total - card.stamps} more for ${card.reward}`;
-    let claimBtnHTML = '';
+        slice.push(`<div class="snake-cell ${linkEarned ? 'earned-link' : ''}">${nodeHTML}</div>`);
+      }
+
+      // Pad partial last row so grid alignment stays crisp
+      while (slice.length < perRow) {
+        slice.push(`<div class="snake-cell" style="visibility:hidden;"></div>`);
+      }
+
+      rows.push(`<div class="snake-row ${isReverse ? 'reverse' : ''}">${slice.join('')}</div>`);
+
+      // Add vertical turn connector if there is another row below
+      if (start + perRow < card.total) {
+        const turnSide = isReverse ? 'left' : 'right';
+        const turnActive = card.stamps >= start + perRow;
+        rows.push(`
+          <div class="snake-turn ${turnSide}">
+            <div class="snake-turn-line ${turnActive ? 'active' : ''}"></div>
+          </div>
+        `);
+      }
+    }
+
+    // Nudge pill ("Buy 1 more to get ...")
+    let nudgeHTML = '';
     if (claimableMs) {
-      nextText = `🎁 ${claimableMs.at} Cap Unlocked: ${claimableMs.reward}`;
-      claimBtnHTML = `<button class="milestone-claim-btn" id="detailClaimBtn" type="button">Claim</button>`;
+      nudgeHTML = `<span class="snake-nudge-pill ready">🎁 ${claimableMs.at} Cap Unlocked!</span>`;
     } else if (nextMs) {
-      nextText = `${nextMs.at - card.stamps} more → ${nextMs.reward}`;
+      const left = nextMs.at - card.stamps;
+      nudgeHTML = `<span class="snake-nudge-pill">Buy ${left} more to get ${nextMs.reward}</span>`;
     } else if (grandMs) {
-      nextText = `🏆 Ready: ${grandMs.reward}`;
+      nudgeHTML = `<span class="snake-nudge-pill ready">🏆 ${grandMs.reward} Ready!</span>`;
+    }
+
+    // Action bar when a mid-way milestone can be claimed right now
+    let ctaBarHTML = '';
+    if (claimableMs) {
+      ctaBarHTML = `
+        <div class="snake-cta-bar">
+          <div class="snake-cta-text">
+            🎁 ${claimableMs.reward}
+            <span>Unlocked at ${claimableMs.at} stamps — claim to My Vouchers</span>
+          </div>
+          <button class="milestone-claim-btn" id="detailClaimBtn" type="button">Claim</button>
+        </div>
+      `;
+    } else if (nextMs && nextMs.at - card.stamps === 1) {
+      ctaBarHTML = `
+        <div class="snake-cta-bar">
+          <div class="snake-cta-text">
+            Almost there! Buy 1 more to get ${nextMs.reward}
+            <span>Show your QR at cashier on your next visit</span>
+          </div>
+          <button class="use-voucher-btn" id="detailQuickQrBtn" type="button">Show QR</button>
+        </div>
+      `;
     }
 
     recapHTML = `
       <div>
         <div class="detail-section-header">
-          <h2 class="detail-section-title">Stamp Progress</h2>
+          <h2 class="detail-section-title">Stamp Journey</h2>
           <span class="detail-section-sub">Card #${card.code}</span>
         </div>
-        <div class="detail-recap-card" style="background: ${gradient};">
-          <div class="detail-recap-top">
-            <div class="detail-recap-count">${card.stamps} <span>/ ${card.total} Stamps</span></div>
-            <span class="detail-recap-badge">${card.total - card.stamps === 0 ? 'Completed' : `${card.total - card.stamps} remaining`}</span>
-          </div>
-          <div class="detail-mini-dots">${dots}</div>
-          <div class="detail-recap-next">
-            <span>${nextText}</span>
-            ${claimBtnHTML}
-          </div>
+        <div class="snake-summary-row">
+          <div class="snake-count">${card.stamps} <span>/ ${card.total} Stamps</span></div>
+          ${nudgeHTML}
         </div>
+        <div class="snake-board">
+          ${rows.join('')}
+        </div>
+        ${ctaBarHTML}
       </div>
     `;
   }
@@ -1006,10 +1167,20 @@ function openMerchantDetail(identifier) {
       const claimableMs = (card.milestones || []).find((m) => !m.grand && card.stamps >= m.at && !(card.claimedMilestones || []).includes(m.at));
       if (claimableMs) {
         card.claimedMilestones.push(claimableMs.at);
+        addEarnedVoucher(card, claimableMs.reward, `Earned • ${claimableMs.at} Cap Milestone`);
         renderStampCards();
+        renderMyVouchers();
         openMerchantDetail(card.id);
-        showToast(`Claimed: ${claimableMs.reward} at ${card.merchant}!`);
+        showToast(`Added to My Vouchers: ${claimableMs.reward}!`);
       }
+    });
+  }
+
+  const quickQrBtn = document.getElementById('detailQuickQrBtn');
+  if (quickQrBtn) {
+    quickQrBtn.addEventListener('click', () => {
+      switchTab('qr');
+      showToast(`Show QR at ${name}`);
     });
   }
 
@@ -1068,6 +1239,7 @@ function openVoucherSheet(v) {
     }
     closeVoucherSheet();
     renderMasonry();
+    renderMyVouchers();
   });
 
   document.getElementById('sheetUseBtn').addEventListener('click', () => {
@@ -1154,4 +1326,5 @@ sheetBackdrop.addEventListener('click', (e) => {
 renderCategories();
 renderMasonry();
 renderStampCards();
+renderMyVouchers();
 renderQRPattern();

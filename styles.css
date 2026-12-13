@@ -1207,7 +1207,7 @@ button {
   right: 16px;
   bottom: 16px;
   height: 68px;
-  padding: 0 18px;
+  padding: 0 10px;
   border-radius: 28px;
   background: rgba(255, 255, 255, 0.84);
   backdrop-filter: blur(24px) saturate(180%);
@@ -1227,7 +1227,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 3px;
-  min-width: 68px;
+  min-width: 56px;
   height: 100%;
   color: var(--text-tertiary);
   transition: color 0.2s ease, transform 0.2s var(--ease-spring);
@@ -1597,103 +1597,352 @@ button {
 }
 
 /* Stamp Recap Card on Merchant Page */
-.detail-recap-card {
-  border-radius: 22px;
-  padding: 16px;
-  color: #FFFFFF;
-  box-shadow: var(--shadow-md);
-  position: relative;
-  overflow: hidden;
-}
-
-.detail-recap-top {
+/* Serpentine Stamp Journey ("Ular Tangga", no background card) */
+.snake-summary-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.detail-recap-count {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-
-.detail-recap-count span {
-  font-size: 13px;
-  font-weight: 600;
-  opacity: 0.78;
-}
-
-.detail-recap-badge {
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.detail-mini-dots {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
+  gap: 10px;
   margin-bottom: 14px;
 }
 
-.detail-track-stamp {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.24);
-  border: 1.5px solid rgba(255, 255, 255, 0.92);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
-}
-
-.detail-track-dash {
-  flex: 1;
-  min-width: 12px;
-  height: 7px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.22);
-}
-
-.detail-track-milestone {
-  height: 26px;
-  padding: 0 9px;
-  border-radius: 999px;
-  background: #FDE047;
-  color: #111113;
-  font-size: 10px;
+.snake-count {
+  font-size: 24px;
   font-weight: 800;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.snake-count span {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.snake-nudge-pill {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  white-space: nowrap;
-  flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #FEF9C3;
+  color: #854D0E;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
-.detail-track-milestone.claimed {
-  background: rgba(255, 255, 255, 0.92);
-  color: #158042;
+.snake-nudge-pill.ready {
+  background: #DCFCE7;
+  color: #15803D;
 }
 
-.detail-recap-next {
-  font-size: 12.5px;
-  font-weight: 600;
-  opacity: 0.92;
+.snake-board {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0 4px;
+}
+
+.snake-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  position: relative;
+}
+
+.snake-row.reverse {
+  flex-direction: row-reverse;
+}
+
+.snake-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+/* Horizontal path line between nodes in the same row */
+.snake-cell::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 3px;
+  background: rgba(17, 17, 19, 0.1);
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+.snake-row.reverse .snake-cell::after {
+  left: auto;
+  right: 50%;
+}
+
+.snake-cell:last-child::after {
+  display: none;
+}
+
+.snake-cell.earned-link::after {
+  background: var(--text-primary);
+}
+
+/* Vertical turn connector between rows */
+.snake-turn {
+  height: 28px;
+  display: flex;
+  padding: 0 11%;
+}
+
+.snake-turn.right {
+  justify-content: flex-end;
+}
+
+.snake-turn.left {
+  justify-content: flex-start;
+}
+
+.snake-turn-line {
+  width: 3px;
+  height: 100%;
+  background: rgba(17, 17, 19, 0.12);
+  border-radius: 999px;
+}
+
+.snake-turn-line.active {
+  background: var(--text-primary);
+}
+
+.snake-node {
+  position: relative;
+  z-index: 1;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.snake-node.earned {
+  background: #FFFFFF;
+  border: 2px solid var(--text-primary);
+  box-shadow: 0 6px 16px rgba(17, 17, 19, 0.1);
+}
+
+.snake-node-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.snake-node-step {
+  position: absolute;
+  bottom: -4px;
+  right: -2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  color: #FFFFFF;
+  font-size: 9.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--bg-canvas);
+}
+
+.snake-node.next-one {
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px dashed rgba(17, 17, 19, 0.35);
+  opacity: 0.68;
+}
+
+.snake-node.upcoming {
+  background: rgba(255, 255, 255, 0.38);
+  border: 1.8px dashed rgba(17, 17, 19, 0.2);
+  opacity: 0.45;
+}
+
+.snake-node.next-one .snake-node-num,
+.snake-node.upcoming .snake-node-num {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+
+.snake-node.milestone {
+  width: auto;
+  min-width: 68px;
+  max-width: 82px;
+  height: 52px;
+  padding: 0 10px;
+  border-radius: 26px;
+  background: #FDE047;
+  color: #111113;
+  border: 2px solid #FACC15;
+  box-shadow: 0 6px 16px rgba(234, 179, 8, 0.25);
+  text-align: center;
+}
+
+.snake-node.milestone.locked-far {
+  opacity: 0.65;
+}
+
+.snake-node.milestone.claimed {
+  background: #DCFCE7;
+  border-color: #22C55E;
+  color: #15803D;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.18);
+}
+
+.snake-ms-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.snake-ms-sub {
+  font-size: 8.5px;
+  font-weight: 700;
+  opacity: 0.72;
+  margin-top: 1px;
+}
+
+.snake-cta-bar {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.snake-cta-text {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.snake-cta-text span {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-top: 1px;
+}
+
+/* ==================== MY VOUCHERS TAB ==================== */
+.my-vouchers-list {
+  padding: 4px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.earned-voucher-card {
+  background: var(--bg-card);
+  border-radius: 22px;
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+}
+
+.earned-voucher-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.earned-voucher-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.earned-voucher-logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.16));
+}
+
+.earned-voucher-merchant {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.earned-voucher-title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin-top: 1px;
+}
+
+.earned-source-pill {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #FEF9C3;
+  color: #854D0E;
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.earned-source-pill.saved {
+  background: #EFF6FF;
+  color: #1D4ED8;
+}
+
+.earned-voucher-divider {
+  border-top: 1.5px dashed rgba(17, 17, 19, 0.1);
+}
+
+.earned-voucher-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.earned-voucher-valid {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+
+.use-voucher-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--text-primary);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform 0.2s var(--ease-spring);
+}
+
+.use-voucher-btn:active {
+  transform: scale(0.95);
 }
 
 /* Merchant Offers Carousel Banners */
