@@ -207,9 +207,9 @@ const VOUCHERS = [
   },
   {
     id: 'v9',
-    merchant: 'Reclub Padel Club',
-    initials: 'RP',
-    logo: 'assets/merchants/reclub-padel.png',
+    merchant: 'Berkelana Padel Club',
+    initials: 'BP',
+    logo: 'assets/merchants/berkelana-padel.png',
     thumb: 'assets/vouchers/reclub-thumb.jpg',
     avatarColor: '#0A66C2',
     category: 'reclub',
@@ -224,7 +224,7 @@ const VOUCHERS = [
     bg: 'linear-gradient(155deg, #0A66C2 0%, #074487 100%)',
     textColor: '#FFFFFF',
     darkTag: true,
-    description: 'Valid for morning & afternoon off-peak padel courts (07:00 – 15:00) at Reclub Kemang.'
+    description: 'Valid for morning & afternoon off-peak padel courts (07:00 – 15:00) at Berkelana Padel Club.'
   },
   {
     id: 'v10',
@@ -358,11 +358,11 @@ const STAMP_CARDS = [
   },
   {
     id: 'sc5',
-    merchant: 'RECLUB PADEL',
-    subtitle: 'COURT & CLUB',
+    merchant: 'BERKELANA PADEL CLUB',
+    subtitle: 'COURT & LOUNGE',
     code: '209',
     icon: '🎾',
-    logo: 'assets/merchants/reclub-padel.png',
+    logo: 'assets/merchants/berkelana-padel.png',
     storeBg: 'assets/stores/reclub-store.jpg',
     stamps: 4,
     total: 8,
