@@ -214,15 +214,40 @@ button {
   gap: 12px;
 }
 
+.brand-location-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+}
+
+.home-brand-logo {
+  height: 17px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-dot-sep {
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+
 .location-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   font-size: 12px;
   font-weight: 600;
   color: var(--text-secondary);
   letter-spacing: -0.01em;
-  margin-bottom: 4px;
+}
+
+.qr-brand-logo {
+  height: 20px;
+  width: auto;
+  object-fit: contain;
+  display: block;
 }
 
 .dot-live {
