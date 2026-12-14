@@ -1,4 +1,4 @@
-export type MerchantTabName = "dashboard" | "offers" | "scan" | "customers";
+export type MerchantTabName = "dashboard" | "offers" | "scan" | "customers" | "settings";
 
 export interface MerchantActivity {
   id: string;

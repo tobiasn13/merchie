@@ -30,7 +30,21 @@ export function MerchantBusinessApp() {
   const [newOfferTitle, setNewOfferTitle] = useState("");
   const [newOfferStamps, setNewOfferStamps] = useState("4");
   const [newOfferMinSpend, setNewOfferMinSpend] = useState("@Rp 150rb");
+  const [bannerAdImg, setBannerAdImg] = useState<string>("/assets/vouchers/reclub-thumb.jpg");
+  const [stampGraphic, setStampGraphic] = useState<string>("🎾");
+  const [stampCustomImg, setStampCustomImg] = useState<string | null>(null);
+  const [profileBgImg, setProfileBgImg] = useState<string>(MERCHANT_PROFILE.storeBg);
   const [toast, setToast] = useState<string | null>(null);
+
+  const handleFileChange = (
+    e: React.ChangeEvent<HTMLInputElement>,
+    onSuccess: (url: string) => void
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    onSuccess(url);
+  };
 
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -141,7 +155,7 @@ export function MerchantBusinessApp() {
             <div
               className="relative rounded-[24px] p-4 text-white overflow-hidden bg-cover bg-center shadow-[0_10px_28px_rgba(17,17,19,0.12)]"
               style={{
-                backgroundImage: `linear-gradient(135deg, rgba(20,20,22,0.88), rgba(20,20,22,0.58)), url('${MERCHANT_PROFILE.storeBg}')`,
+                backgroundImage: `linear-gradient(135deg, rgba(20,20,22,0.88), rgba(20,20,22,0.58)), url('${profileBgImg}')`,
               }}
             >
               <div className="flex items-center justify-between gap-3">
@@ -274,6 +288,257 @@ export function MerchantBusinessApp() {
         </section>
       )}
 
+      {/* ==================== TAB 5: BRAND & VISUAL SETTINGS ==================== */}
+      {activeTab === "settings" && (
+        <section className="animate-fade-slide" aria-label="Brand & Visual Settings">
+          <div className="px-5 pt-[18px] pb-3.5 flex items-center justify-between">
+            <div>
+              <h1 className="text-[28px] font-extrabold tracking-[-0.04em] leading-[1.1]">
+                Brand Studio
+              </h1>
+              <p className="mt-1 text-[13px] font-medium text-[#6E6E73]">
+                Customize Banner Ads, Stamp Graphic &amp; Profile Bg
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => switchTab("dashboard")}
+              className="px-3 py-1.5 rounded-full bg-white border border-[#111113]/[0.08] text-[12px] font-bold text-[#111113]"
+            >
+              Done
+            </button>
+          </div>
+
+          <div className="px-5 pb-6 flex flex-col gap-4">
+            {/* Live Stamp Card Preview */}
+            <div>
+              <div className="text-[12px] font-bold text-[#6E6E73] mb-2">
+                Live Stamp Card Preview
+              </div>
+              <div
+                className="relative rounded-[24px] p-4 text-white overflow-hidden shadow-[0_10px_28px_rgba(0,0,0,0.12)]"
+                style={{
+                  background: "linear-gradient(155deg, #141416 0%, #27272A 100%)",
+                }}
+              >
+                <div
+                  className="absolute inset-0 bg-cover bg-center opacity-[0.24] mix-blend-luminosity pointer-events-none"
+                  style={{ backgroundImage: `url('${profileBgImg}')` }}
+                />
+                <div className="relative z-10 flex items-center gap-2.5 mb-3">
+                  <img
+                    src={MERCHANT_PROFILE.logo}
+                    alt={MERCHANT_PROFILE.name}
+                    className="w-8 h-8 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]"
+                  />
+                  <div>
+                    <div className="text-[13px] font-extrabold tracking-[-0.02em]">
+                      BERKELANA PADEL CLUB
+                    </div>
+                    <div className="text-[10px] font-semibold opacity-75">
+                      COURT &amp; LOUNGE
+                    </div>
+                  </div>
+                </div>
+                <div className="relative z-10 grid grid-cols-4 gap-2">
+                  {[1, 2, 3, 4].map((n) => (
+                    <div
+                      key={n}
+                      className={`aspect-square rounded-full flex items-center justify-center ${
+                        n <= 3
+                          ? "border-[1.6px] border-white/90 bg-white/25 backdrop-blur-md"
+                          : "border-[1.6px] border-dashed border-white/40"
+                      }`}
+                    >
+                      {n <= 3 &&
+                        (stampCustomImg ? (
+                          <img
+                            src={stampCustomImg}
+                            alt="Stamp"
+                            className="w-6 h-6 object-contain"
+                          />
+                        ) : (
+                          <span className="text-[20px]">{stampGraphic}</span>
+                        ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* 1. Banner Ads Image */}
+            <div className="bg-white rounded-[22px] p-4 border border-[#111113]/[0.06] shadow-[0_4px_14px_rgba(0,0,0,0.04)]">
+              <div className="flex items-center justify-between mb-2.5">
+                <div>
+                  <div className="text-[14px] font-extrabold text-[#111113]">
+                    Banner Ads
+                  </div>
+                  <div className="text-[11.5px] font-medium text-[#8E8E93]">
+                    Displayed on Customer Home &amp; Offers
+                  </div>
+                </div>
+                <label className="px-3 py-1.5 rounded-full bg-[#111113] text-white text-[11.5px] font-bold cursor-pointer active:scale-95">
+                  Upload
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) =>
+                      handleFileChange(e, (url) => {
+                        setBannerAdImg(url);
+                        showToast("Banner Ads updated!");
+                      })
+                    }
+                  />
+                </label>
+              </div>
+              <div
+                className="h-28 rounded-2xl bg-cover bg-center mb-2.5 border border-[#111113]/[0.06]"
+                style={{ backgroundImage: `url('${bannerAdImg}')` }}
+              />
+              <div className="flex gap-2">
+                {[
+                  "/assets/vouchers/reclub-thumb.jpg",
+                  "/assets/vouchers/sore-thumb.jpg",
+                  "/assets/vouchers/burgerz-thumb.jpg",
+                ].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => {
+                      setBannerAdImg(preset);
+                      showToast("Banner preset selected");
+                    }}
+                    className={`w-12 h-12 rounded-xl bg-cover bg-center border-2 transition-all ${
+                      bannerAdImg === preset
+                        ? "border-[#111113] scale-105"
+                        : "border-transparent opacity-70"
+                    }`}
+                    style={{ backgroundImage: `url('${preset}')` }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* 2. Grafis Stamp */}
+            <div className="bg-white rounded-[22px] p-4 border border-[#111113]/[0.06] shadow-[0_4px_14px_rgba(0,0,0,0.04)]">
+              <div className="flex items-center justify-between mb-2.5">
+                <div>
+                  <div className="text-[14px] font-extrabold text-[#111113]">
+                    Grafis Stamp
+                  </div>
+                  <div className="text-[11.5px] font-medium text-[#8E8E93]">
+                    Icon or custom PNG inside each stamp slot
+                  </div>
+                </div>
+                <label className="px-3 py-1.5 rounded-full bg-[#111113] text-white text-[11.5px] font-bold cursor-pointer active:scale-95">
+                  Upload PNG
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) =>
+                      handleFileChange(e, (url) => {
+                        setStampCustomImg(url);
+                        showToast("Custom stamp graphic uploaded!");
+                      })
+                    }
+                  />
+                </label>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {["🎾", "⚡", "🔥", "🏆", "🍔", "☕", "🫧"].map((icon) => {
+                  const selected = !stampCustomImg && stampGraphic === icon;
+                  return (
+                    <button
+                      key={icon}
+                      type="button"
+                      onClick={() => {
+                        setStampCustomImg(null);
+                        setStampGraphic(icon);
+                        showToast(`Stamp graphic set to ${icon}`);
+                      }}
+                      className={`w-11 h-11 rounded-2xl text-[22px] flex items-center justify-center border transition-all ${
+                        selected
+                          ? "bg-[#111113] border-[#111113] scale-105 shadow-sm"
+                          : "bg-[#F5F5F7] border-[#111113]/[0.06]"
+                      }`}
+                    >
+                      {icon}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 3. Background Profile / Store */}
+            <div className="bg-white rounded-[22px] p-4 border border-[#111113]/[0.06] shadow-[0_4px_14px_rgba(0,0,0,0.04)]">
+              <div className="flex items-center justify-between mb-2.5">
+                <div>
+                  <div className="text-[14px] font-extrabold text-[#111113]">
+                    Background Profile
+                  </div>
+                  <div className="text-[11.5px] font-medium text-[#8E8E93]">
+                    Storefront / interior photo behind profile &amp; card
+                  </div>
+                </div>
+                <label className="px-3 py-1.5 rounded-full bg-[#111113] text-white text-[11.5px] font-bold cursor-pointer active:scale-95">
+                  Upload
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) =>
+                      handleFileChange(e, (url) => {
+                        setProfileBgImg(url);
+                        showToast("Profile background updated!");
+                      })
+                    }
+                  />
+                </label>
+              </div>
+              <div
+                className="h-28 rounded-2xl bg-cover bg-center mb-2.5 border border-[#111113]/[0.06]"
+                style={{ backgroundImage: `url('${profileBgImg}')` }}
+              />
+              <div className="flex gap-2">
+                {[
+                  "/assets/stores/reclub-store.jpg",
+                  "/assets/stores/sore-store.jpg",
+                  "/assets/stores/burgerz-store.jpg",
+                ].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => {
+                      setProfileBgImg(preset);
+                      showToast("Store background selected");
+                    }}
+                    className={`w-12 h-12 rounded-xl bg-cover bg-center border-2 transition-all ${
+                      profileBgImg === preset
+                        ? "border-[#111113] scale-105"
+                        : "border-transparent opacity-70"
+                    }`}
+                    style={{ backgroundImage: `url('${preset}')` }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                showToast("All brand visuals saved!");
+                switchTab("dashboard");
+              }}
+              className="w-full h-12 rounded-2xl bg-[#111113] text-white text-[14px] font-bold shadow-[0_8px_20px_rgba(17,17,19,0.18)] active:scale-[0.98]"
+            >
+              Save &amp; Apply Changes
+            </button>
+          </div>
+        </section>
+      )}
+
       {/* ==================== TAB 2: OFFERS & MILESTONES ==================== */}
       {activeTab === "offers" && (
         <section className="animate-fade-slide" aria-label="Manage Stamp Offers">
@@ -351,6 +616,257 @@ export function MerchantBusinessApp() {
         </section>
       )}
 
+      {/* ==================== TAB 5: BRAND & VISUAL SETTINGS ==================== */}
+      {activeTab === "settings" && (
+        <section className="animate-fade-slide" aria-label="Brand & Visual Settings">
+          <div className="px-5 pt-[18px] pb-3.5 flex items-center justify-between">
+            <div>
+              <h1 className="text-[28px] font-extrabold tracking-[-0.04em] leading-[1.1]">
+                Brand Studio
+              </h1>
+              <p className="mt-1 text-[13px] font-medium text-[#6E6E73]">
+                Customize Banner Ads, Stamp Graphic &amp; Profile Bg
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => switchTab("dashboard")}
+              className="px-3 py-1.5 rounded-full bg-white border border-[#111113]/[0.08] text-[12px] font-bold text-[#111113]"
+            >
+              Done
+            </button>
+          </div>
+
+          <div className="px-5 pb-6 flex flex-col gap-4">
+            {/* Live Stamp Card Preview */}
+            <div>
+              <div className="text-[12px] font-bold text-[#6E6E73] mb-2">
+                Live Stamp Card Preview
+              </div>
+              <div
+                className="relative rounded-[24px] p-4 text-white overflow-hidden shadow-[0_10px_28px_rgba(0,0,0,0.12)]"
+                style={{
+                  background: "linear-gradient(155deg, #141416 0%, #27272A 100%)",
+                }}
+              >
+                <div
+                  className="absolute inset-0 bg-cover bg-center opacity-[0.24] mix-blend-luminosity pointer-events-none"
+                  style={{ backgroundImage: `url('${profileBgImg}')` }}
+                />
+                <div className="relative z-10 flex items-center gap-2.5 mb-3">
+                  <img
+                    src={MERCHANT_PROFILE.logo}
+                    alt={MERCHANT_PROFILE.name}
+                    className="w-8 h-8 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]"
+                  />
+                  <div>
+                    <div className="text-[13px] font-extrabold tracking-[-0.02em]">
+                      BERKELANA PADEL CLUB
+                    </div>
+                    <div className="text-[10px] font-semibold opacity-75">
+                      COURT &amp; LOUNGE
+                    </div>
+                  </div>
+                </div>
+                <div className="relative z-10 grid grid-cols-4 gap-2">
+                  {[1, 2, 3, 4].map((n) => (
+                    <div
+                      key={n}
+                      className={`aspect-square rounded-full flex items-center justify-center ${
+                        n <= 3
+                          ? "border-[1.6px] border-white/90 bg-white/25 backdrop-blur-md"
+                          : "border-[1.6px] border-dashed border-white/40"
+                      }`}
+                    >
+                      {n <= 3 &&
+                        (stampCustomImg ? (
+                          <img
+                            src={stampCustomImg}
+                            alt="Stamp"
+                            className="w-6 h-6 object-contain"
+                          />
+                        ) : (
+                          <span className="text-[20px]">{stampGraphic}</span>
+                        ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* 1. Banner Ads Image */}
+            <div className="bg-white rounded-[22px] p-4 border border-[#111113]/[0.06] shadow-[0_4px_14px_rgba(0,0,0,0.04)]">
+              <div className="flex items-center justify-between mb-2.5">
+                <div>
+                  <div className="text-[14px] font-extrabold text-[#111113]">
+                    Banner Ads
+                  </div>
+                  <div className="text-[11.5px] font-medium text-[#8E8E93]">
+                    Displayed on Customer Home &amp; Offers
+                  </div>
+                </div>
+                <label className="px-3 py-1.5 rounded-full bg-[#111113] text-white text-[11.5px] font-bold cursor-pointer active:scale-95">
+                  Upload
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) =>
+                      handleFileChange(e, (url) => {
+                        setBannerAdImg(url);
+                        showToast("Banner Ads updated!");
+                      })
+                    }
+                  />
+                </label>
+              </div>
+              <div
+                className="h-28 rounded-2xl bg-cover bg-center mb-2.5 border border-[#111113]/[0.06]"
+                style={{ backgroundImage: `url('${bannerAdImg}')` }}
+              />
+              <div className="flex gap-2">
+                {[
+                  "/assets/vouchers/reclub-thumb.jpg",
+                  "/assets/vouchers/sore-thumb.jpg",
+                  "/assets/vouchers/burgerz-thumb.jpg",
+                ].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => {
+                      setBannerAdImg(preset);
+                      showToast("Banner preset selected");
+                    }}
+                    className={`w-12 h-12 rounded-xl bg-cover bg-center border-2 transition-all ${
+                      bannerAdImg === preset
+                        ? "border-[#111113] scale-105"
+                        : "border-transparent opacity-70"
+                    }`}
+                    style={{ backgroundImage: `url('${preset}')` }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* 2. Grafis Stamp */}
+            <div className="bg-white rounded-[22px] p-4 border border-[#111113]/[0.06] shadow-[0_4px_14px_rgba(0,0,0,0.04)]">
+              <div className="flex items-center justify-between mb-2.5">
+                <div>
+                  <div className="text-[14px] font-extrabold text-[#111113]">
+                    Grafis Stamp
+                  </div>
+                  <div className="text-[11.5px] font-medium text-[#8E8E93]">
+                    Icon or custom PNG inside each stamp slot
+                  </div>
+                </div>
+                <label className="px-3 py-1.5 rounded-full bg-[#111113] text-white text-[11.5px] font-bold cursor-pointer active:scale-95">
+                  Upload PNG
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) =>
+                      handleFileChange(e, (url) => {
+                        setStampCustomImg(url);
+                        showToast("Custom stamp graphic uploaded!");
+                      })
+                    }
+                  />
+                </label>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {["🎾", "⚡", "🔥", "🏆", "🍔", "☕", "🫧"].map((icon) => {
+                  const selected = !stampCustomImg && stampGraphic === icon;
+                  return (
+                    <button
+                      key={icon}
+                      type="button"
+                      onClick={() => {
+                        setStampCustomImg(null);
+                        setStampGraphic(icon);
+                        showToast(`Stamp graphic set to ${icon}`);
+                      }}
+                      className={`w-11 h-11 rounded-2xl text-[22px] flex items-center justify-center border transition-all ${
+                        selected
+                          ? "bg-[#111113] border-[#111113] scale-105 shadow-sm"
+                          : "bg-[#F5F5F7] border-[#111113]/[0.06]"
+                      }`}
+                    >
+                      {icon}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 3. Background Profile / Store */}
+            <div className="bg-white rounded-[22px] p-4 border border-[#111113]/[0.06] shadow-[0_4px_14px_rgba(0,0,0,0.04)]">
+              <div className="flex items-center justify-between mb-2.5">
+                <div>
+                  <div className="text-[14px] font-extrabold text-[#111113]">
+                    Background Profile
+                  </div>
+                  <div className="text-[11.5px] font-medium text-[#8E8E93]">
+                    Storefront / interior photo behind profile &amp; card
+                  </div>
+                </div>
+                <label className="px-3 py-1.5 rounded-full bg-[#111113] text-white text-[11.5px] font-bold cursor-pointer active:scale-95">
+                  Upload
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) =>
+                      handleFileChange(e, (url) => {
+                        setProfileBgImg(url);
+                        showToast("Profile background updated!");
+                      })
+                    }
+                  />
+                </label>
+              </div>
+              <div
+                className="h-28 rounded-2xl bg-cover bg-center mb-2.5 border border-[#111113]/[0.06]"
+                style={{ backgroundImage: `url('${profileBgImg}')` }}
+              />
+              <div className="flex gap-2">
+                {[
+                  "/assets/stores/reclub-store.jpg",
+                  "/assets/stores/sore-store.jpg",
+                  "/assets/stores/burgerz-store.jpg",
+                ].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => {
+                      setProfileBgImg(preset);
+                      showToast("Store background selected");
+                    }}
+                    className={`w-12 h-12 rounded-xl bg-cover bg-center border-2 transition-all ${
+                      profileBgImg === preset
+                        ? "border-[#111113] scale-105"
+                        : "border-transparent opacity-70"
+                    }`}
+                    style={{ backgroundImage: `url('${preset}')` }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                showToast("All brand visuals saved!");
+                switchTab("dashboard");
+              }}
+              className="w-full h-12 rounded-2xl bg-[#111113] text-white text-[14px] font-bold shadow-[0_8px_20px_rgba(17,17,19,0.18)] active:scale-[0.98]"
+            >
+              Save &amp; Apply Changes
+            </button>
+          </div>
+        </section>
+      )}
+
       {/* ==================== TAB 3: CASHIER SCAN QR ==================== */}
       {activeTab === "scan" && (
         <section className="animate-fade-slide" aria-label="Cashier Scan QR">
@@ -424,6 +940,257 @@ export function MerchantBusinessApp() {
         </section>
       )}
 
+      {/* ==================== TAB 5: BRAND & VISUAL SETTINGS ==================== */}
+      {activeTab === "settings" && (
+        <section className="animate-fade-slide" aria-label="Brand & Visual Settings">
+          <div className="px-5 pt-[18px] pb-3.5 flex items-center justify-between">
+            <div>
+              <h1 className="text-[28px] font-extrabold tracking-[-0.04em] leading-[1.1]">
+                Brand Studio
+              </h1>
+              <p className="mt-1 text-[13px] font-medium text-[#6E6E73]">
+                Customize Banner Ads, Stamp Graphic &amp; Profile Bg
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => switchTab("dashboard")}
+              className="px-3 py-1.5 rounded-full bg-white border border-[#111113]/[0.08] text-[12px] font-bold text-[#111113]"
+            >
+              Done
+            </button>
+          </div>
+
+          <div className="px-5 pb-6 flex flex-col gap-4">
+            {/* Live Stamp Card Preview */}
+            <div>
+              <div className="text-[12px] font-bold text-[#6E6E73] mb-2">
+                Live Stamp Card Preview
+              </div>
+              <div
+                className="relative rounded-[24px] p-4 text-white overflow-hidden shadow-[0_10px_28px_rgba(0,0,0,0.12)]"
+                style={{
+                  background: "linear-gradient(155deg, #141416 0%, #27272A 100%)",
+                }}
+              >
+                <div
+                  className="absolute inset-0 bg-cover bg-center opacity-[0.24] mix-blend-luminosity pointer-events-none"
+                  style={{ backgroundImage: `url('${profileBgImg}')` }}
+                />
+                <div className="relative z-10 flex items-center gap-2.5 mb-3">
+                  <img
+                    src={MERCHANT_PROFILE.logo}
+                    alt={MERCHANT_PROFILE.name}
+                    className="w-8 h-8 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]"
+                  />
+                  <div>
+                    <div className="text-[13px] font-extrabold tracking-[-0.02em]">
+                      BERKELANA PADEL CLUB
+                    </div>
+                    <div className="text-[10px] font-semibold opacity-75">
+                      COURT &amp; LOUNGE
+                    </div>
+                  </div>
+                </div>
+                <div className="relative z-10 grid grid-cols-4 gap-2">
+                  {[1, 2, 3, 4].map((n) => (
+                    <div
+                      key={n}
+                      className={`aspect-square rounded-full flex items-center justify-center ${
+                        n <= 3
+                          ? "border-[1.6px] border-white/90 bg-white/25 backdrop-blur-md"
+                          : "border-[1.6px] border-dashed border-white/40"
+                      }`}
+                    >
+                      {n <= 3 &&
+                        (stampCustomImg ? (
+                          <img
+                            src={stampCustomImg}
+                            alt="Stamp"
+                            className="w-6 h-6 object-contain"
+                          />
+                        ) : (
+                          <span className="text-[20px]">{stampGraphic}</span>
+                        ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* 1. Banner Ads Image */}
+            <div className="bg-white rounded-[22px] p-4 border border-[#111113]/[0.06] shadow-[0_4px_14px_rgba(0,0,0,0.04)]">
+              <div className="flex items-center justify-between mb-2.5">
+                <div>
+                  <div className="text-[14px] font-extrabold text-[#111113]">
+                    Banner Ads
+                  </div>
+                  <div className="text-[11.5px] font-medium text-[#8E8E93]">
+                    Displayed on Customer Home &amp; Offers
+                  </div>
+                </div>
+                <label className="px-3 py-1.5 rounded-full bg-[#111113] text-white text-[11.5px] font-bold cursor-pointer active:scale-95">
+                  Upload
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) =>
+                      handleFileChange(e, (url) => {
+                        setBannerAdImg(url);
+                        showToast("Banner Ads updated!");
+                      })
+                    }
+                  />
+                </label>
+              </div>
+              <div
+                className="h-28 rounded-2xl bg-cover bg-center mb-2.5 border border-[#111113]/[0.06]"
+                style={{ backgroundImage: `url('${bannerAdImg}')` }}
+              />
+              <div className="flex gap-2">
+                {[
+                  "/assets/vouchers/reclub-thumb.jpg",
+                  "/assets/vouchers/sore-thumb.jpg",
+                  "/assets/vouchers/burgerz-thumb.jpg",
+                ].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => {
+                      setBannerAdImg(preset);
+                      showToast("Banner preset selected");
+                    }}
+                    className={`w-12 h-12 rounded-xl bg-cover bg-center border-2 transition-all ${
+                      bannerAdImg === preset
+                        ? "border-[#111113] scale-105"
+                        : "border-transparent opacity-70"
+                    }`}
+                    style={{ backgroundImage: `url('${preset}')` }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* 2. Grafis Stamp */}
+            <div className="bg-white rounded-[22px] p-4 border border-[#111113]/[0.06] shadow-[0_4px_14px_rgba(0,0,0,0.04)]">
+              <div className="flex items-center justify-between mb-2.5">
+                <div>
+                  <div className="text-[14px] font-extrabold text-[#111113]">
+                    Grafis Stamp
+                  </div>
+                  <div className="text-[11.5px] font-medium text-[#8E8E93]">
+                    Icon or custom PNG inside each stamp slot
+                  </div>
+                </div>
+                <label className="px-3 py-1.5 rounded-full bg-[#111113] text-white text-[11.5px] font-bold cursor-pointer active:scale-95">
+                  Upload PNG
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) =>
+                      handleFileChange(e, (url) => {
+                        setStampCustomImg(url);
+                        showToast("Custom stamp graphic uploaded!");
+                      })
+                    }
+                  />
+                </label>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {["🎾", "⚡", "🔥", "🏆", "🍔", "☕", "🫧"].map((icon) => {
+                  const selected = !stampCustomImg && stampGraphic === icon;
+                  return (
+                    <button
+                      key={icon}
+                      type="button"
+                      onClick={() => {
+                        setStampCustomImg(null);
+                        setStampGraphic(icon);
+                        showToast(`Stamp graphic set to ${icon}`);
+                      }}
+                      className={`w-11 h-11 rounded-2xl text-[22px] flex items-center justify-center border transition-all ${
+                        selected
+                          ? "bg-[#111113] border-[#111113] scale-105 shadow-sm"
+                          : "bg-[#F5F5F7] border-[#111113]/[0.06]"
+                      }`}
+                    >
+                      {icon}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 3. Background Profile / Store */}
+            <div className="bg-white rounded-[22px] p-4 border border-[#111113]/[0.06] shadow-[0_4px_14px_rgba(0,0,0,0.04)]">
+              <div className="flex items-center justify-between mb-2.5">
+                <div>
+                  <div className="text-[14px] font-extrabold text-[#111113]">
+                    Background Profile
+                  </div>
+                  <div className="text-[11.5px] font-medium text-[#8E8E93]">
+                    Storefront / interior photo behind profile &amp; card
+                  </div>
+                </div>
+                <label className="px-3 py-1.5 rounded-full bg-[#111113] text-white text-[11.5px] font-bold cursor-pointer active:scale-95">
+                  Upload
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) =>
+                      handleFileChange(e, (url) => {
+                        setProfileBgImg(url);
+                        showToast("Profile background updated!");
+                      })
+                    }
+                  />
+                </label>
+              </div>
+              <div
+                className="h-28 rounded-2xl bg-cover bg-center mb-2.5 border border-[#111113]/[0.06]"
+                style={{ backgroundImage: `url('${profileBgImg}')` }}
+              />
+              <div className="flex gap-2">
+                {[
+                  "/assets/stores/reclub-store.jpg",
+                  "/assets/stores/sore-store.jpg",
+                  "/assets/stores/burgerz-store.jpg",
+                ].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => {
+                      setProfileBgImg(preset);
+                      showToast("Store background selected");
+                    }}
+                    className={`w-12 h-12 rounded-xl bg-cover bg-center border-2 transition-all ${
+                      profileBgImg === preset
+                        ? "border-[#111113] scale-105"
+                        : "border-transparent opacity-70"
+                    }`}
+                    style={{ backgroundImage: `url('${preset}')` }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                showToast("All brand visuals saved!");
+                switchTab("dashboard");
+              }}
+              className="w-full h-12 rounded-2xl bg-[#111113] text-white text-[14px] font-bold shadow-[0_8px_20px_rgba(17,17,19,0.18)] active:scale-[0.98]"
+            >
+              Save &amp; Apply Changes
+            </button>
+          </div>
+        </section>
+      )}
+
       {/* ==================== TAB 4: LOYALTY MEMBERS ==================== */}
       {activeTab === "customers" && (
         <section className="animate-fade-slide" aria-label="Loyalty Members">
@@ -491,6 +1258,257 @@ export function MerchantBusinessApp() {
                 </div>
               );
             })}
+          </div>
+        </section>
+      )}
+
+      {/* ==================== TAB 5: BRAND & VISUAL SETTINGS ==================== */}
+      {activeTab === "settings" && (
+        <section className="animate-fade-slide" aria-label="Brand & Visual Settings">
+          <div className="px-5 pt-[18px] pb-3.5 flex items-center justify-between">
+            <div>
+              <h1 className="text-[28px] font-extrabold tracking-[-0.04em] leading-[1.1]">
+                Brand Studio
+              </h1>
+              <p className="mt-1 text-[13px] font-medium text-[#6E6E73]">
+                Customize Banner Ads, Stamp Graphic &amp; Profile Bg
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => switchTab("dashboard")}
+              className="px-3 py-1.5 rounded-full bg-white border border-[#111113]/[0.08] text-[12px] font-bold text-[#111113]"
+            >
+              Done
+            </button>
+          </div>
+
+          <div className="px-5 pb-6 flex flex-col gap-4">
+            {/* Live Stamp Card Preview */}
+            <div>
+              <div className="text-[12px] font-bold text-[#6E6E73] mb-2">
+                Live Stamp Card Preview
+              </div>
+              <div
+                className="relative rounded-[24px] p-4 text-white overflow-hidden shadow-[0_10px_28px_rgba(0,0,0,0.12)]"
+                style={{
+                  background: "linear-gradient(155deg, #141416 0%, #27272A 100%)",
+                }}
+              >
+                <div
+                  className="absolute inset-0 bg-cover bg-center opacity-[0.24] mix-blend-luminosity pointer-events-none"
+                  style={{ backgroundImage: `url('${profileBgImg}')` }}
+                />
+                <div className="relative z-10 flex items-center gap-2.5 mb-3">
+                  <img
+                    src={MERCHANT_PROFILE.logo}
+                    alt={MERCHANT_PROFILE.name}
+                    className="w-8 h-8 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]"
+                  />
+                  <div>
+                    <div className="text-[13px] font-extrabold tracking-[-0.02em]">
+                      BERKELANA PADEL CLUB
+                    </div>
+                    <div className="text-[10px] font-semibold opacity-75">
+                      COURT &amp; LOUNGE
+                    </div>
+                  </div>
+                </div>
+                <div className="relative z-10 grid grid-cols-4 gap-2">
+                  {[1, 2, 3, 4].map((n) => (
+                    <div
+                      key={n}
+                      className={`aspect-square rounded-full flex items-center justify-center ${
+                        n <= 3
+                          ? "border-[1.6px] border-white/90 bg-white/25 backdrop-blur-md"
+                          : "border-[1.6px] border-dashed border-white/40"
+                      }`}
+                    >
+                      {n <= 3 &&
+                        (stampCustomImg ? (
+                          <img
+                            src={stampCustomImg}
+                            alt="Stamp"
+                            className="w-6 h-6 object-contain"
+                          />
+                        ) : (
+                          <span className="text-[20px]">{stampGraphic}</span>
+                        ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* 1. Banner Ads Image */}
+            <div className="bg-white rounded-[22px] p-4 border border-[#111113]/[0.06] shadow-[0_4px_14px_rgba(0,0,0,0.04)]">
+              <div className="flex items-center justify-between mb-2.5">
+                <div>
+                  <div className="text-[14px] font-extrabold text-[#111113]">
+                    Banner Ads
+                  </div>
+                  <div className="text-[11.5px] font-medium text-[#8E8E93]">
+                    Displayed on Customer Home &amp; Offers
+                  </div>
+                </div>
+                <label className="px-3 py-1.5 rounded-full bg-[#111113] text-white text-[11.5px] font-bold cursor-pointer active:scale-95">
+                  Upload
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) =>
+                      handleFileChange(e, (url) => {
+                        setBannerAdImg(url);
+                        showToast("Banner Ads updated!");
+                      })
+                    }
+                  />
+                </label>
+              </div>
+              <div
+                className="h-28 rounded-2xl bg-cover bg-center mb-2.5 border border-[#111113]/[0.06]"
+                style={{ backgroundImage: `url('${bannerAdImg}')` }}
+              />
+              <div className="flex gap-2">
+                {[
+                  "/assets/vouchers/reclub-thumb.jpg",
+                  "/assets/vouchers/sore-thumb.jpg",
+                  "/assets/vouchers/burgerz-thumb.jpg",
+                ].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => {
+                      setBannerAdImg(preset);
+                      showToast("Banner preset selected");
+                    }}
+                    className={`w-12 h-12 rounded-xl bg-cover bg-center border-2 transition-all ${
+                      bannerAdImg === preset
+                        ? "border-[#111113] scale-105"
+                        : "border-transparent opacity-70"
+                    }`}
+                    style={{ backgroundImage: `url('${preset}')` }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* 2. Grafis Stamp */}
+            <div className="bg-white rounded-[22px] p-4 border border-[#111113]/[0.06] shadow-[0_4px_14px_rgba(0,0,0,0.04)]">
+              <div className="flex items-center justify-between mb-2.5">
+                <div>
+                  <div className="text-[14px] font-extrabold text-[#111113]">
+                    Grafis Stamp
+                  </div>
+                  <div className="text-[11.5px] font-medium text-[#8E8E93]">
+                    Icon or custom PNG inside each stamp slot
+                  </div>
+                </div>
+                <label className="px-3 py-1.5 rounded-full bg-[#111113] text-white text-[11.5px] font-bold cursor-pointer active:scale-95">
+                  Upload PNG
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) =>
+                      handleFileChange(e, (url) => {
+                        setStampCustomImg(url);
+                        showToast("Custom stamp graphic uploaded!");
+                      })
+                    }
+                  />
+                </label>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {["🎾", "⚡", "🔥", "🏆", "🍔", "☕", "🫧"].map((icon) => {
+                  const selected = !stampCustomImg && stampGraphic === icon;
+                  return (
+                    <button
+                      key={icon}
+                      type="button"
+                      onClick={() => {
+                        setStampCustomImg(null);
+                        setStampGraphic(icon);
+                        showToast(`Stamp graphic set to ${icon}`);
+                      }}
+                      className={`w-11 h-11 rounded-2xl text-[22px] flex items-center justify-center border transition-all ${
+                        selected
+                          ? "bg-[#111113] border-[#111113] scale-105 shadow-sm"
+                          : "bg-[#F5F5F7] border-[#111113]/[0.06]"
+                      }`}
+                    >
+                      {icon}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 3. Background Profile / Store */}
+            <div className="bg-white rounded-[22px] p-4 border border-[#111113]/[0.06] shadow-[0_4px_14px_rgba(0,0,0,0.04)]">
+              <div className="flex items-center justify-between mb-2.5">
+                <div>
+                  <div className="text-[14px] font-extrabold text-[#111113]">
+                    Background Profile
+                  </div>
+                  <div className="text-[11.5px] font-medium text-[#8E8E93]">
+                    Storefront / interior photo behind profile &amp; card
+                  </div>
+                </div>
+                <label className="px-3 py-1.5 rounded-full bg-[#111113] text-white text-[11.5px] font-bold cursor-pointer active:scale-95">
+                  Upload
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) =>
+                      handleFileChange(e, (url) => {
+                        setProfileBgImg(url);
+                        showToast("Profile background updated!");
+                      })
+                    }
+                  />
+                </label>
+              </div>
+              <div
+                className="h-28 rounded-2xl bg-cover bg-center mb-2.5 border border-[#111113]/[0.06]"
+                style={{ backgroundImage: `url('${profileBgImg}')` }}
+              />
+              <div className="flex gap-2">
+                {[
+                  "/assets/stores/reclub-store.jpg",
+                  "/assets/stores/sore-store.jpg",
+                  "/assets/stores/burgerz-store.jpg",
+                ].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => {
+                      setProfileBgImg(preset);
+                      showToast("Store background selected");
+                    }}
+                    className={`w-12 h-12 rounded-xl bg-cover bg-center border-2 transition-all ${
+                      profileBgImg === preset
+                        ? "border-[#111113] scale-105"
+                        : "border-transparent opacity-70"
+                    }`}
+                    style={{ backgroundImage: `url('${preset}')` }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                showToast("All brand visuals saved!");
+                switchTab("dashboard");
+              }}
+              className="w-full h-12 rounded-2xl bg-[#111113] text-white text-[14px] font-bold shadow-[0_8px_20px_rgba(17,17,19,0.18)] active:scale-[0.98]"
+            >
+              Save &amp; Apply Changes
+            </button>
           </div>
         </section>
       )}
