@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import {
   CATEGORIES,
   DATE_OPTIONS,
@@ -167,6 +168,12 @@ export function MerchantHomeView({
               <span className="w-1.5 h-1.5 rounded-full bg-[#1FA958] shadow-[0_0_0_3px_rgba(31,169,88,0.16)]" />
               <span>Senopati, Jakarta</span>
             </div>
+            <Link
+              href="/merchant"
+              className="ml-1 px-2 py-0.5 rounded-full bg-[#111113]/[0.06] text-[10px] font-bold text-[#111113] hover:bg-[#111113]/[0.1]"
+            >
+              Merchant App →
+            </Link>
           </div>
           <h1 className="text-[32px] font-extrabold tracking-[-0.04em] leading-[1.08] text-[#111113]">
             Hi Toby
