@@ -1,6 +1,7 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import type { MerchantTabName } from "@/data/merchantApp";
 
 interface MerchantShellProps {
@@ -22,6 +23,32 @@ export function MerchantShell({
   onSelectTab,
   children,
 }: MerchantShellProps) {
+  const [headerVisible, setHeaderVisible] = useState(true);
+
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el) return;
+    let lastScrollTop = el.scrollTop;
+
+    const handleScroll = () => {
+      const current = el.scrollTop;
+      if (current <= 10) {
+        setHeaderVisible(true);
+      } else if (current > lastScrollTop + 4 && current > 28) {
+        setHeaderVisible(false);
+      } else if (current < lastScrollTop - 4) {
+        setHeaderVisible(true);
+      }
+      lastScrollTop = current;
+    };
+
+    el.addEventListener("scroll", handleScroll, { passive: true });
+    return () => el.removeEventListener("scroll", handleScroll);
+  }, [viewportRef]);
+
+  useEffect(() => {
+    setHeaderVisible(true);
+  }, [activeTab]);
   return (
     <div
       className="min-h-screen flex items-center justify-center sm:p-5"
@@ -78,6 +105,32 @@ export function MerchantShell({
           ref={viewportRef}
           className="flex-1 overflow-y-auto overflow-x-hidden pb-[112px] no-scrollbar"
         >
+          {/* Smart Sticky Brand Header across all Merchant views */}
+          <div
+            className={`sticky top-0 z-25 bg-[#F5F5F7]/88 backdrop-blur-xl border-b border-[#111113]/[0.05] px-5 flex items-center justify-between overflow-hidden transition-all duration-300 ease-out ${
+              headerVisible
+                ? "h-[46px] opacity-100 translate-y-0"
+                : "h-0 opacity-0 -translate-y-3 border-b-0"
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              <img
+                src="/assets/merchie-logo.png"
+                alt="Merchie"
+                className="h-[25px] w-auto object-contain block"
+              />
+              <span className="px-2 py-0.5 rounded-full bg-[#111113] text-white text-[9.5px] font-extrabold tracking-[0.04em]">
+                BUSINESS
+              </span>
+            </div>
+            <Link
+              href="/"
+              className="px-2.5 py-1 rounded-full bg-[#111113]/[0.06] text-[10.5px] font-bold text-[#111113] hover:bg-[#111113]/[0.1] transition-colors"
+            >
+              Customer App →
+            </Link>
+          </div>
+
           {children}
         </main>
 

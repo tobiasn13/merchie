@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import Link from "next/link";
 import {
   INITIAL_MERCHANT_ACTIVITIES,
   INITIAL_MERCHANT_CUSTOMERS,
@@ -119,24 +118,8 @@ export function MerchantBusinessApp() {
       {activeTab === "dashboard" && (
         <section className="animate-fade-slide" aria-label="Merchant Dashboard">
           {/* Header */}
-          <div className="px-5 pt-[18px] pb-3.5 flex items-start justify-between gap-3">
+          <div className="px-5 pt-3.5 pb-3.5 flex items-start justify-between gap-3">
             <div>
-              <div className="flex items-center gap-2 mb-1.5">
-                <img
-                  src="/assets/merchie-logo.png"
-                  alt="Merchie"
-                  className="h-[17px] w-auto object-contain block"
-                />
-                <span className="px-2 py-0.5 rounded-full bg-[#111113] text-white text-[9.5px] font-extrabold tracking-[0.04em]">
-                  BUSINESS
-                </span>
-                <Link
-                  href="/"
-                  className="text-[11px] font-bold text-[#0071E3] hover:underline"
-                >
-                  Customer App →
-                </Link>
-              </div>
               <h1 className="text-[30px] font-extrabold tracking-[-0.04em] leading-[1.08] text-[#111113]">
                 {MERCHANT_PROFILE.shortName}
               </h1>

@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import {
   CATEGORIES,
   DATE_OPTIONS,
@@ -155,25 +154,11 @@ export function MerchantHomeView({
   return (
     <section className="animate-fade-slide" aria-label="Merchant Home">
       {/* Top Greeting Header */}
-      <div className="px-5 pt-[18px] pb-3.5 flex items-start justify-between gap-3">
+      <div className="px-5 pt-3.5 pb-3.5 flex items-start justify-between gap-3">
         <div>
-          <div className="flex items-center gap-[7px] mb-1.5">
-            <img
-              src="/assets/merchie-logo.png"
-              alt="Merchie"
-              className="h-[17px] w-auto object-contain block"
-            />
-            <span className="text-[10px] text-[#8E8E93]">•</span>
-            <div className="inline-flex items-center gap-[5px] text-[12px] font-semibold text-[#6E6E73] tracking-[-0.01em]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#1FA958] shadow-[0_0_0_3px_rgba(31,169,88,0.16)]" />
-              <span>Senopati, Jakarta</span>
-            </div>
-            <Link
-              href="/merchant"
-              className="ml-1 px-2 py-0.5 rounded-full bg-[#111113]/[0.06] text-[10px] font-bold text-[#111113] hover:bg-[#111113]/[0.1]"
-            >
-              Merchant App →
-            </Link>
+          <div className="inline-flex items-center gap-[5px] text-[12px] font-semibold text-[#6E6E73] tracking-[-0.01em] mb-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#1FA958] shadow-[0_0_0_3px_rgba(31,169,88,0.16)]" />
+            <span>Senopati, Jakarta</span>
           </div>
           <h1 className="text-[32px] font-extrabold tracking-[-0.04em] leading-[1.08] text-[#111113]">
             Hi Toby
