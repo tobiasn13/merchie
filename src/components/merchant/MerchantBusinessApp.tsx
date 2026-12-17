@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { assetUrl } from "@/lib/asset";
 import {
   INITIAL_MERCHANT_ACTIVITIES,
   INITIAL_MERCHANT_CUSTOMERS,
@@ -144,7 +145,7 @@ export function MerchantBusinessApp() {
             </div>
 
             <img
-              src={MERCHANT_PROFILE.logo}
+              src={assetUrl(MERCHANT_PROFILE.logo)}
               alt={MERCHANT_PROFILE.name}
               className="w-12 h-12 object-contain shrink-0 mt-1 drop-shadow-[0_3px_8px_rgba(0,0,0,0.22)]"
             />
@@ -155,7 +156,7 @@ export function MerchantBusinessApp() {
             <div
               className="relative rounded-[24px] p-4 text-white overflow-hidden bg-cover bg-center shadow-[0_10px_28px_rgba(17,17,19,0.12)]"
               style={{
-                backgroundImage: `linear-gradient(135deg, rgba(20,20,22,0.88), rgba(20,20,22,0.58)), url('${profileBgImg}')`,
+                backgroundImage: `linear-gradient(135deg, rgba(20,20,22,0.88), rgba(20,20,22,0.58)), url('${assetUrl(profileBgImg)}')`,
               }}
             >
               <div className="flex items-center justify-between gap-3">
@@ -323,11 +324,11 @@ export function MerchantBusinessApp() {
               >
                 <div
                   className="absolute inset-0 bg-cover bg-center opacity-[0.24] mix-blend-luminosity pointer-events-none"
-                  style={{ backgroundImage: `url('${profileBgImg}')` }}
+                  style={{ backgroundImage: `url('${assetUrl(profileBgImg)}')` }}
                 />
                 <div className="relative z-10 flex items-center gap-2.5 mb-3">
                   <img
-                    src={MERCHANT_PROFILE.logo}
+                    src={assetUrl(MERCHANT_PROFILE.logo)}
                     alt={MERCHANT_PROFILE.name}
                     className="w-8 h-8 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]"
                   />
@@ -394,7 +395,7 @@ export function MerchantBusinessApp() {
               </div>
               <div
                 className="h-28 rounded-2xl bg-cover bg-center mb-2.5 border border-[#111113]/[0.06]"
-                style={{ backgroundImage: `url('${bannerAdImg}')` }}
+                style={{ backgroundImage: `url('${assetUrl(bannerAdImg)}')` }}
               />
               <div className="flex gap-2">
                 {[
@@ -414,7 +415,7 @@ export function MerchantBusinessApp() {
                         ? "border-[#111113] scale-105"
                         : "border-transparent opacity-70"
                     }`}
-                    style={{ backgroundImage: `url('${preset}')` }}
+                    style={{ backgroundImage: `url('${assetUrl(preset)}')` }}
                   />
                 ))}
               </div>
@@ -499,7 +500,7 @@ export function MerchantBusinessApp() {
               </div>
               <div
                 className="h-28 rounded-2xl bg-cover bg-center mb-2.5 border border-[#111113]/[0.06]"
-                style={{ backgroundImage: `url('${profileBgImg}')` }}
+                style={{ backgroundImage: `url('${assetUrl(profileBgImg)}')` }}
               />
               <div className="flex gap-2">
                 {[
@@ -519,7 +520,7 @@ export function MerchantBusinessApp() {
                         ? "border-[#111113] scale-105"
                         : "border-transparent opacity-70"
                     }`}
-                    style={{ backgroundImage: `url('${preset}')` }}
+                    style={{ backgroundImage: `url('${assetUrl(preset)}')` }}
                   />
                 ))}
               </div>
@@ -651,11 +652,11 @@ export function MerchantBusinessApp() {
               >
                 <div
                   className="absolute inset-0 bg-cover bg-center opacity-[0.24] mix-blend-luminosity pointer-events-none"
-                  style={{ backgroundImage: `url('${profileBgImg}')` }}
+                  style={{ backgroundImage: `url('${assetUrl(profileBgImg)}')` }}
                 />
                 <div className="relative z-10 flex items-center gap-2.5 mb-3">
                   <img
-                    src={MERCHANT_PROFILE.logo}
+                    src={assetUrl(MERCHANT_PROFILE.logo)}
                     alt={MERCHANT_PROFILE.name}
                     className="w-8 h-8 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]"
                   />
@@ -722,7 +723,7 @@ export function MerchantBusinessApp() {
               </div>
               <div
                 className="h-28 rounded-2xl bg-cover bg-center mb-2.5 border border-[#111113]/[0.06]"
-                style={{ backgroundImage: `url('${bannerAdImg}')` }}
+                style={{ backgroundImage: `url('${assetUrl(bannerAdImg)}')` }}
               />
               <div className="flex gap-2">
                 {[
@@ -742,7 +743,7 @@ export function MerchantBusinessApp() {
                         ? "border-[#111113] scale-105"
                         : "border-transparent opacity-70"
                     }`}
-                    style={{ backgroundImage: `url('${preset}')` }}
+                    style={{ backgroundImage: `url('${assetUrl(preset)}')` }}
                   />
                 ))}
               </div>
@@ -827,7 +828,7 @@ export function MerchantBusinessApp() {
               </div>
               <div
                 className="h-28 rounded-2xl bg-cover bg-center mb-2.5 border border-[#111113]/[0.06]"
-                style={{ backgroundImage: `url('${profileBgImg}')` }}
+                style={{ backgroundImage: `url('${assetUrl(profileBgImg)}')` }}
               />
               <div className="flex gap-2">
                 {[
@@ -847,7 +848,7 @@ export function MerchantBusinessApp() {
                         ? "border-[#111113] scale-105"
                         : "border-transparent opacity-70"
                     }`}
-                    style={{ backgroundImage: `url('${preset}')` }}
+                    style={{ backgroundImage: `url('${assetUrl(preset)}')` }}
                   />
                 ))}
               </div>
@@ -975,11 +976,11 @@ export function MerchantBusinessApp() {
               >
                 <div
                   className="absolute inset-0 bg-cover bg-center opacity-[0.24] mix-blend-luminosity pointer-events-none"
-                  style={{ backgroundImage: `url('${profileBgImg}')` }}
+                  style={{ backgroundImage: `url('${assetUrl(profileBgImg)}')` }}
                 />
                 <div className="relative z-10 flex items-center gap-2.5 mb-3">
                   <img
-                    src={MERCHANT_PROFILE.logo}
+                    src={assetUrl(MERCHANT_PROFILE.logo)}
                     alt={MERCHANT_PROFILE.name}
                     className="w-8 h-8 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]"
                   />
@@ -1046,7 +1047,7 @@ export function MerchantBusinessApp() {
               </div>
               <div
                 className="h-28 rounded-2xl bg-cover bg-center mb-2.5 border border-[#111113]/[0.06]"
-                style={{ backgroundImage: `url('${bannerAdImg}')` }}
+                style={{ backgroundImage: `url('${assetUrl(bannerAdImg)}')` }}
               />
               <div className="flex gap-2">
                 {[
@@ -1066,7 +1067,7 @@ export function MerchantBusinessApp() {
                         ? "border-[#111113] scale-105"
                         : "border-transparent opacity-70"
                     }`}
-                    style={{ backgroundImage: `url('${preset}')` }}
+                    style={{ backgroundImage: `url('${assetUrl(preset)}')` }}
                   />
                 ))}
               </div>
@@ -1151,7 +1152,7 @@ export function MerchantBusinessApp() {
               </div>
               <div
                 className="h-28 rounded-2xl bg-cover bg-center mb-2.5 border border-[#111113]/[0.06]"
-                style={{ backgroundImage: `url('${profileBgImg}')` }}
+                style={{ backgroundImage: `url('${assetUrl(profileBgImg)}')` }}
               />
               <div className="flex gap-2">
                 {[
@@ -1171,7 +1172,7 @@ export function MerchantBusinessApp() {
                         ? "border-[#111113] scale-105"
                         : "border-transparent opacity-70"
                     }`}
-                    style={{ backgroundImage: `url('${preset}')` }}
+                    style={{ backgroundImage: `url('${assetUrl(preset)}')` }}
                   />
                 ))}
               </div>
@@ -1297,11 +1298,11 @@ export function MerchantBusinessApp() {
               >
                 <div
                   className="absolute inset-0 bg-cover bg-center opacity-[0.24] mix-blend-luminosity pointer-events-none"
-                  style={{ backgroundImage: `url('${profileBgImg}')` }}
+                  style={{ backgroundImage: `url('${assetUrl(profileBgImg)}')` }}
                 />
                 <div className="relative z-10 flex items-center gap-2.5 mb-3">
                   <img
-                    src={MERCHANT_PROFILE.logo}
+                    src={assetUrl(MERCHANT_PROFILE.logo)}
                     alt={MERCHANT_PROFILE.name}
                     className="w-8 h-8 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]"
                   />
@@ -1368,7 +1369,7 @@ export function MerchantBusinessApp() {
               </div>
               <div
                 className="h-28 rounded-2xl bg-cover bg-center mb-2.5 border border-[#111113]/[0.06]"
-                style={{ backgroundImage: `url('${bannerAdImg}')` }}
+                style={{ backgroundImage: `url('${assetUrl(bannerAdImg)}')` }}
               />
               <div className="flex gap-2">
                 {[
@@ -1388,7 +1389,7 @@ export function MerchantBusinessApp() {
                         ? "border-[#111113] scale-105"
                         : "border-transparent opacity-70"
                     }`}
-                    style={{ backgroundImage: `url('${preset}')` }}
+                    style={{ backgroundImage: `url('${assetUrl(preset)}')` }}
                   />
                 ))}
               </div>
@@ -1473,7 +1474,7 @@ export function MerchantBusinessApp() {
               </div>
               <div
                 className="h-28 rounded-2xl bg-cover bg-center mb-2.5 border border-[#111113]/[0.06]"
-                style={{ backgroundImage: `url('${profileBgImg}')` }}
+                style={{ backgroundImage: `url('${assetUrl(profileBgImg)}')` }}
               />
               <div className="flex gap-2">
                 {[
@@ -1493,7 +1494,7 @@ export function MerchantBusinessApp() {
                         ? "border-[#111113] scale-105"
                         : "border-transparent opacity-70"
                     }`}
-                    style={{ backgroundImage: `url('${preset}')` }}
+                    style={{ backgroundImage: `url('${assetUrl(preset)}')` }}
                   />
                 ))}
               </div>

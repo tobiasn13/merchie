@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { assetUrl } from "@/lib/asset";
 
 interface QrPassViewProps {
   onCopyId: () => void;
@@ -75,7 +76,7 @@ export function QrPassView({ onCopyId, onSimulateScan }: QrPassViewProps) {
           <div className="bg-white rounded-[28px] p-[22px] border border-[#111113]/[0.06] shadow-[0_12px_32px_rgba(0,0,0,0.075)]">
             <div className="flex items-center justify-between mb-5">
               <img
-                src="/assets/merchie-logo.png"
+                src={assetUrl("/assets/merchie-logo.png")}
                 alt="Merchie"
                 className="h-5 w-auto object-contain block"
               />

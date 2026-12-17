@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { assetUrl } from "@/lib/asset";
 import type { EarnedVoucher } from "@/data/merchie";
 
 interface MyVouchersViewProps {
@@ -35,7 +36,7 @@ export function MyVouchersView({ vouchers, onUseVoucher }: MyVouchersViewProps) 
                 <div className="flex items-center gap-2.5 min-w-0">
                   {ev.logo && (
                     <img
-                      src={ev.logo}
+                      src={assetUrl(ev.logo)}
                       alt={ev.merchant}
                       className="w-9 h-9 object-contain shrink-0 drop-shadow-[0_2px_5px_rgba(0,0,0,0.16)]"
                     />

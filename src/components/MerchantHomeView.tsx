@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { assetUrl } from "@/lib/asset";
 import {
   CATEGORIES,
   DATE_OPTIONS,
@@ -77,7 +78,7 @@ export function MerchantHomeView({
           className={`relative w-full p-2.5 rounded-[20px] shadow-[0_4px_14px_rgba(0,0,0,0.045)] flex flex-col justify-start overflow-hidden bg-cover bg-center ${HEIGHT_CLASS[v.height]}`}
           style={
             v.thumb
-              ? { backgroundImage: `url('${v.thumb}')` }
+              ? { backgroundImage: `url('${assetUrl(v.thumb)}')` }
               : { background: v.bg, color: v.textColor }
           }
         >
@@ -114,7 +115,7 @@ export function MerchantHomeView({
             <div className="flex items-center gap-1.5 min-w-0">
               {v.logo ? (
                 <img
-                  src={v.logo}
+                  src={assetUrl(v.logo)}
                   alt={v.merchant}
                   className="w-[22px] h-[22px] object-contain shrink-0 drop-shadow-[0_2px_4px_rgba(0,0,0,0.16)]"
                 />
@@ -208,7 +209,7 @@ export function MerchantHomeView({
                   }`}
                 >
                   <img
-                    src={cat.iconSrc}
+                    src={assetUrl(cat.iconSrc)}
                     alt={cat.label}
                     className="w-[58px] h-[58px] object-contain mix-blend-multiply pointer-events-none"
                   />

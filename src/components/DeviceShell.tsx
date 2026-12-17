@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { assetUrl } from "@/lib/asset";
 import type { TabName } from "@/data/merchie";
 
 interface DeviceShellProps {
@@ -116,7 +117,7 @@ export function DeviceShell({
             }`}
           >
             <img
-              src="/assets/merchie-logo.png"
+              src={assetUrl("/assets/merchie-logo.png")}
               alt="Merchie"
               className="h-[25px] w-auto object-contain block"
             />

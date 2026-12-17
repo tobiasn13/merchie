@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { assetUrl } from "@/lib/asset";
 import type { VoucherOffer } from "@/data/merchie";
 
 interface VoucherSheetProps {
@@ -41,7 +42,7 @@ export function VoucherSheet({
           style={
             voucher.thumb
               ? {
-                  backgroundImage: `linear-gradient(to top, rgba(17,17,19,0.78), rgba(17,17,19,0.22)), url('${voucher.thumb}')`,
+                  backgroundImage: `linear-gradient(to top, rgba(17,17,19,0.78), rgba(17,17,19,0.22)), url('${assetUrl(voucher.thumb)}')`,
                   color: "#FFFFFF",
                 }
               : { background: voucher.bg, color: voucher.textColor }

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { assetUrl } from "@/lib/asset";
 import type { StampCardData } from "@/data/merchie";
 
 interface StampWalletViewProps {
@@ -64,7 +65,7 @@ export function StampWalletView({
               {card.storeBg && (
                 <div
                   className="absolute inset-0 bg-cover bg-center opacity-[0.22] mix-blend-luminosity pointer-events-none z-0"
-                  style={{ backgroundImage: `url('${card.storeBg}')` }}
+                  style={{ backgroundImage: `url('${assetUrl(card.storeBg)}')` }}
                 />
               )}
 
@@ -72,7 +73,7 @@ export function StampWalletView({
                 <div className="flex items-center gap-2.5">
                   <div className="w-[38px] h-[38px] flex items-center justify-center">
                     <img
-                      src={card.logo}
+                      src={assetUrl(card.logo)}
                       alt={card.merchant}
                       className="w-full h-full object-contain drop-shadow-[0_3px_6px_rgba(0,0,0,0.28)]"
                     />

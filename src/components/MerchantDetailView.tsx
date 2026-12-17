@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { assetUrl } from "@/lib/asset";
 import { VOUCHERS, type StampCardData, type VoucherOffer } from "@/data/merchie";
 
 interface MerchantDetailViewProps {
@@ -282,7 +283,7 @@ export function MerchantDetailView({
         className="relative h-[196px] bg-cover bg-center flex flex-col justify-between px-5 pt-4 pb-[18px] text-white"
         style={
           heroBg
-            ? { backgroundImage: `url('${heroBg}')` }
+            ? { backgroundImage: `url('${assetUrl(heroBg)}')` }
             : { background: gradient }
         }
       >
@@ -317,7 +318,7 @@ export function MerchantDetailView({
         <div className="relative z-10 flex items-center gap-3.5">
           {logo ? (
             <img
-              src={logo}
+              src={assetUrl(logo)}
               alt={name}
               className="w-[54px] h-[54px] object-contain shrink-0 drop-shadow-[0_4px_10px_rgba(0,0,0,0.35)]"
             />
@@ -362,7 +363,7 @@ export function MerchantDetailView({
                 onClick={() => onOpenVoucher(o)}
                 style={
                   o.thumb
-                    ? { backgroundImage: `url('${o.thumb}')` }
+                    ? { backgroundImage: `url('${assetUrl(o.thumb)}')` }
                     : { background: o.bg }
                 }
                 className="relative snap-start min-w-[248px] max-w-[260px] min-h-[132px] rounded-[20px] p-4 text-white overflow-hidden bg-cover bg-center shadow-[0_4px_14px_rgba(0,0,0,0.045)] text-left shrink-0 flex flex-col justify-between transition-transform active:scale-[0.97]"
