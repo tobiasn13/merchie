@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { assetUrl } from "@/lib/asset";
+import { InstallPrompt } from "@/components/InstallPrompt";
 import type { MerchantTabName } from "@/data/merchantApp";
 
 interface MerchantShellProps {
@@ -52,7 +53,7 @@ export function MerchantShell({
   }, [activeTab]);
   return (
     <div
-      className="min-h-screen flex items-center justify-center sm:p-5"
+      className="min-h-dvh flex items-center justify-center sm:p-5"
       style={{
         background:
           "radial-gradient(circle at 20% 20%, rgba(255,255,255,0.9), transparent 55%), radial-gradient(circle at 80% 80%, rgba(215,222,235,0.55), transparent 55%), #EAEAEF",
@@ -61,56 +62,28 @@ export function MerchantShell({
       <div
         role="application"
         aria-label="Merchie Business App"
-        className="relative w-full h-dvh sm:h-[852px] sm:max-h-[calc(100vh-40px)] sm:max-w-[402px] bg-[#F5F5F7] sm:rounded-[48px] sm:border-[6px] sm:border-[#1C1C1E] overflow-hidden flex flex-col sm:shadow-[0_32px_80px_rgba(17,17,19,0.16),0_4px_16px_rgba(17,17,19,0.06)]"
+        className="relative w-full h-dvh sm:h-[852px] sm:max-h-[calc(100vh-40px)] sm:max-w-[402px] bg-[#F5F5F7] sm:rounded-[40px] sm:border-[6px] sm:border-[#1C1C1E] overflow-hidden flex flex-col sm:shadow-[0_32px_80px_rgba(17,17,19,0.16),0_4px_16px_rgba(17,17,19,0.06)]"
       >
-        {/* iOS Status Bar */}
-        <header
+        {/* Top Safe Area Spacer for Full-Screen PWA */}
+        <div
           aria-hidden="true"
-          className="relative z-20 h-[46px] px-[26px] pt-3 flex items-center justify-between bg-[#F5F5F7] shrink-0"
-        >
-          <span className="text-[14px] font-bold tracking-[-0.02em] tabular-nums">
-            9:41
-          </span>
-          <div className="absolute left-1/2 top-[10px] -translate-x-1/2 w-[108px] h-7 bg-[#111113] rounded-full flex items-center justify-end pr-[9px]">
-            <span
-              className="w-[9px] h-[9px] rounded-full"
-              style={{
-                background:
-                  "radial-gradient(circle at 35% 35%, #2D3E5E, #0B0D14 70%)",
-                boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.08)",
-              }}
-            />
-          </div>
-          <div className="flex items-center gap-1.5 text-[#111113]">
-            <svg width="16" height="11" viewBox="0 0 16 11" fill="none">
-              <rect x="0.5" y="7" width="2.5" height="3.5" rx="0.8" fill="currentColor" />
-              <rect x="4.5" y="5" width="2.5" height="5.5" rx="0.8" fill="currentColor" />
-              <rect x="8.5" y="2.8" width="2.5" height="7.7" rx="0.8" fill="currentColor" />
-              <rect x="12.5" y="0.5" width="2.5" height="10" rx="0.8" fill="currentColor" />
-            </svg>
-            <svg width="15" height="11" viewBox="0 0 15 11" fill="none">
-              <path
-                d="M7.5 8.8a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Zm-3.2-2a4.6 4.6 0 0 1 6.4 0 .65.65 0 0 0 .92-.92 5.9 5.9 0 0 0-8.24 0 .65.65 0 0 0 .92.92Zm-2.6-2.6a8.3 8.3 0 0 1 11.6 0 .65.65 0 1 0 .92-.92 9.6 9.6 0 0 0-13.44 0 .65.65 0 0 0 .92.92Z"
-                fill="currentColor"
-              />
-            </svg>
-            <div className="relative w-[22px] h-[11px] border-[1.4px] border-current rounded-[3.5px] p-[1.5px]">
-              <div className="w-[82%] h-full bg-current rounded-[1.5px]" />
-              <span className="absolute -right-[3.2px] top-1/2 -translate-y-1/2 w-[1.8px] h-1 bg-current rounded-r-[1px]" />
-            </div>
-          </div>
-        </header>
+          className="bg-[#F5F5F7] shrink-0 sm:h-2"
+          style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
+        />
 
         {/* Scrollable Main Viewport */}
         <main
           ref={viewportRef}
-          className="flex-1 overflow-y-auto overflow-x-hidden pb-[112px] no-scrollbar"
+          className="flex-1 overflow-y-auto overflow-x-hidden no-scrollbar"
+          style={{
+            paddingBottom: "calc(112px + env(safe-area-inset-bottom, 0px))",
+          }}
         >
           {/* Smart Sticky Brand Header across all Merchant views */}
           <div
             className={`sticky top-0 z-25 bg-[#F5F5F7]/88 backdrop-blur-xl border-b border-[#111113]/[0.05] px-5 flex items-center justify-between overflow-hidden transition-all duration-300 ease-out ${
               headerVisible
-                ? "h-[46px] opacity-100 translate-y-0"
+                ? "h-[52px] opacity-100 translate-y-0"
                 : "h-0 opacity-0 -translate-y-3 border-b-0"
             }`}
           >
@@ -155,7 +128,8 @@ export function MerchantShell({
         {/* Floating Frosted-Glass Merchant Bottom Navigation */}
         <nav
           aria-label="Merchant Navigation"
-          className="absolute left-4 right-4 bottom-4 h-[68px] px-2.5 rounded-[28px] bg-white/84 backdrop-blur-2xl backdrop-saturate-[180%] border border-white/70 shadow-[0_12px_34px_rgba(0,0,0,0.1),0_1px_3px_rgba(0,0,0,0.05)] flex items-center justify-around z-30"
+          className="absolute left-4 right-4 h-[68px] px-2.5 rounded-[28px] bg-white/84 backdrop-blur-2xl backdrop-saturate-[180%] border border-white/70 shadow-[0_12px_34px_rgba(0,0,0,0.1),0_1px_3px_rgba(0,0,0,0.05)] flex items-center justify-around z-30"
+          style={{ bottom: "max(16px, env(safe-area-inset-bottom, 0px))" }}
         >
           <button
             type="button"
@@ -233,13 +207,17 @@ export function MerchantShell({
           </button>
         </nav>
 
+        {/* Install App Notification Banner */}
+        <InstallPrompt />
+
         {/* Toast Feedback */}
         <div
           role="status"
           aria-live="polite"
-          className={`absolute top-[58px] left-1/2 -translate-x-1/2 bg-[#111113]/90 backdrop-blur-md text-white px-4 py-[9px] rounded-full text-[12.5px] font-semibold whitespace-nowrap z-50 pointer-events-none transition-all duration-300 ${
+          className={`absolute left-1/2 -translate-x-1/2 bg-[#111113]/90 backdrop-blur-md text-white px-4 py-[9px] rounded-full text-[12.5px] font-semibold whitespace-nowrap z-50 pointer-events-none transition-all duration-300 ${
             toast ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4"
           }`}
+          style={{ top: "calc(env(safe-area-inset-top, 0px) + 58px)" }}
         >
           {toast}
         </div>
