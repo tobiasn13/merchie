@@ -133,7 +133,7 @@ export function InstallPrompt() {
           style={{ top: "calc(env(safe-area-inset-top, 0px) + 10px)" }}
         >
           <div className="flex items-center gap-3 p-2.5 pl-3 rounded-[22px] bg-white/95 backdrop-blur-2xl border border-[#111113]/[0.08] shadow-[0_14px_36px_rgba(17,17,19,0.16),0_2px_8px_rgba(17,17,19,0.06)]">
-            <div className="w-11 h-11 rounded-[13px] bg-white border border-[#111113]/[0.08] shadow-[0_2px_8px_rgba(17,17,19,0.08)] flex items-center justify-center shrink-0 overflow-hidden p-1">
+            <div className="w-11 h-11 rounded-[13px] bg-white border border-[#111113]/[0.08] shadow-[0_2px_8px_rgba(17,17,19,0.08)] flex items-center justify-center shrink-0 overflow-hidden">
               <img
                 src={assetUrl("/icons/icon-192.png")}
                 alt="Merchie"
@@ -201,7 +201,7 @@ export function InstallPrompt() {
             <div className="w-10 h-1 rounded-full bg-[#111113]/15 mx-auto mb-4" />
 
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-[14px] bg-white border border-[#111113]/[0.08] shadow-sm flex items-center justify-center p-1 shrink-0">
+              <div className="w-12 h-12 rounded-[14px] bg-white border border-[#111113]/[0.08] shadow-sm flex items-center justify-center overflow-hidden shrink-0">
                 <img
                   src={assetUrl("/icons/icon-192.png")}
                   alt="Merchie"

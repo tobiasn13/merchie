@@ -78,7 +78,7 @@ export function QrPassView({ onCopyId, onSimulateScan }: QrPassViewProps) {
               <img
                 src={assetUrl("/assets/merchie-logo.png")}
                 alt="Merchie"
-                className="h-5 w-auto object-contain block"
+                className="h-7 w-auto object-contain block"
               />
               <span className="px-2.5 py-[5px] rounded-full bg-[#FFF6DC] text-[#9A6700] text-[10.5px] font-extrabold tracking-[0.04em]">
                 GOLD TIER

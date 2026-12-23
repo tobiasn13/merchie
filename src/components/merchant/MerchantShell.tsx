@@ -62,7 +62,7 @@ export function MerchantShell({
       <div
         role="application"
         aria-label="Merchie Business App"
-        className="relative w-full h-dvh sm:h-[852px] sm:max-h-[calc(100vh-40px)] sm:max-w-[402px] bg-[#F5F5F7] sm:rounded-[40px] sm:border-[6px] sm:border-[#1C1C1E] overflow-hidden flex flex-col sm:shadow-[0_32px_80px_rgba(17,17,19,0.16),0_4px_16px_rgba(17,17,19,0.06)]"
+        className="fixed inset-0 sm:relative sm:inset-auto w-full sm:h-[852px] sm:max-h-[calc(100vh-40px)] sm:max-w-[402px] bg-[#F5F5F7] sm:rounded-[40px] sm:border-[6px] sm:border-[#1C1C1E] overflow-hidden flex flex-col sm:shadow-[0_32px_80px_rgba(17,17,19,0.16),0_4px_16px_rgba(17,17,19,0.06)]"
       >
         {/* Top Safe Area Spacer for Full-Screen PWA */}
         <div
@@ -74,16 +74,17 @@ export function MerchantShell({
         {/* Scrollable Main Viewport */}
         <main
           ref={viewportRef}
-          className="flex-1 overflow-y-auto overflow-x-hidden no-scrollbar"
+          className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-y-contain no-scrollbar"
           style={{
             paddingBottom: "calc(112px + env(safe-area-inset-bottom, 0px))",
+            WebkitOverflowScrolling: "touch",
           }}
         >
           {/* Smart Sticky Brand Header across all Merchant views */}
           <div
             className={`sticky top-0 z-25 bg-[#F5F5F7]/88 backdrop-blur-xl border-b border-[#111113]/[0.05] px-5 flex items-center justify-between overflow-hidden transition-all duration-300 ease-out ${
               headerVisible
-                ? "h-[52px] opacity-100 translate-y-0"
+                ? "h-[56px] opacity-100 translate-y-0"
                 : "h-0 opacity-0 -translate-y-3 border-b-0"
             }`}
           >
@@ -91,13 +92,13 @@ export function MerchantShell({
               <img
                 src={assetUrl("/assets/merchie-logo.png")}
                 alt="Merchie"
-                className="h-[25px] w-auto object-contain block"
+                className="h-[30px] w-auto object-contain block"
               />
               <span className="px-2 py-0.5 rounded-full bg-[#111113] text-white text-[9.5px] font-extrabold tracking-[0.04em]">
                 BUSINESS
               </span>
             </div>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 shrink-0">
               <Link
                 href="/"
                 className="px-2.5 py-1 rounded-full bg-[#111113]/[0.06] text-[10.5px] font-bold text-[#111113] hover:bg-[#111113]/[0.1] transition-colors"
@@ -128,7 +129,7 @@ export function MerchantShell({
         {/* Floating Frosted-Glass Merchant Bottom Navigation */}
         <nav
           aria-label="Merchant Navigation"
-          className="absolute left-4 right-4 h-[68px] px-2.5 rounded-[28px] bg-white/84 backdrop-blur-2xl backdrop-saturate-[180%] border border-white/70 shadow-[0_12px_34px_rgba(0,0,0,0.1),0_1px_3px_rgba(0,0,0,0.05)] flex items-center justify-around z-30"
+          className="fixed sm:absolute left-4 right-4 h-[68px] px-2.5 rounded-[28px] bg-white/84 backdrop-blur-2xl backdrop-saturate-[180%] border border-white/70 shadow-[0_12px_34px_rgba(0,0,0,0.1),0_1px_3px_rgba(0,0,0,0.05)] flex items-center justify-around z-30"
           style={{ bottom: "max(16px, env(safe-area-inset-bottom, 0px))" }}
         >
           <button

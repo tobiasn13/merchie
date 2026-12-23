@@ -75,3 +75,12 @@
 .animate-notif-drop {
   animation: notifDropIn 0.42s var(--ease-spring) both;
 }
+
+@media (max-width: 639px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+}
